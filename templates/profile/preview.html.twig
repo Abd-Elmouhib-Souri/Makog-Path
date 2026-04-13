@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAKOG | Prévisualisation du Profil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #40E0D0;
+            --secondary-color: #3B83BD;
+            --accent-color: #FF9D6C;
+            --dark-color: #0C2D88;
+            --primary-gradient: linear-gradient(135deg, #40E0D0, #3B83BD, #0C2D88);
+            --box-shadow: 0 15px 30px rgba(12, 45, 136, 0.15);
+            --border-radius: 16px;
+            --small-radius: 10px;
+            --transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, rgba(64, 224, 208, 0.1), rgba(59, 131, 189, 0.1));
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            padding-top: 60px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+        
+        .profile-header {
+            padding: 60px 40px 100px;
+            background: var(--primary-gradient);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .app-logo {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 5px 15px rgba(12, 45, 136, 0.2);
+        }
+        
+        .app-name {
+            font-weight: 600;
+            color: white;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(12, 45, 136, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            z-index: 1000;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .navbar-logo {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-gradient);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .navbar-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 16px;
+        }
+        
+        .navbar-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: var(--small-radius);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: var(--accent-color);
+        }
+        
+        .btn-primary:hover {
+            background: rgba(255, 138, 80, 0.9);
+        }
+        
+        .btn-light {
+            background: white;
+            color: var(--dark-color);
+            box-shadow: 0 2px 8px rgba(12, 45, 136, 0.1);
+        }
+        
+        .btn-light:hover {
+            background: #f5f5f5;
+        }
+        
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.3) 2px, transparent 2px),
+                radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.3) 3px, transparent 3px),
+                radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.3) 2px, transparent 2px),
+                radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.3) 4px, transparent 4px);
+            background-size: 100px 100px;
+            animation: sparkle 15s linear infinite;
+        }
+        
+        @keyframes sparkle {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+        
+        .profile-content {
+            position: relative;
+            margin-top: -80px;
+            padding: 0 40px 40px;
+            z-index: 5;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(12, 45, 136, 0.1);
+            flex-shrink: 0;
+        }
+        
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-details {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .profile-type {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .specialty-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .specialty-tag {
+            background: rgba(64, 224, 208, 0.1);
+            color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .specialty-tag:hover {
+            background: rgba(64, 224, 208, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .contact-item i {
+            color: var(--primary-color);
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .section {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+            animation-fill-mode: both;
+        }
+        
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark-color);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(12, 45, 136, 0.1);
+        }
+        
+        .section-title i {
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+        
+        .education-item, .experience-item {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .education-item:hover, .experience-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .education-item:before, .experience-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary-color);
+        }
+        
+        .price-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .price-card {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            border-radius: var(--small-radius);
+            box-shadow: 0 5px 15px rgba(12, 45, 136, 0.1);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(12, 45, 136, 0.15);
+        }
+        
+        .price-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .price-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .price-desc {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .cta-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(12, 45, 136, 0.15);
+            margin-top: 30px;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(12, 45, 136, 0.25);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-info, .specialty-tags {
+                justify-content: center;
+            }
+            .navbar-title { display: none; }
+            .btn { padding: 8px 12px; font-size: 12px; }
+            .btn span { display: none; }
+            .profile-header { padding: 40px 20px 80px; }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-content { padding: 0 20px 20px; }
+            .profile-card, .section { padding: 20px; }
+            .profile-photo { width: 120px; height: 120px; }
+            .profile-name { font-size: 24px; }
+            .navbar-actions { gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR AVEC FORM POST -->
+    <div class="navbar">
+        <div class="navbar-brand">
+            <div class="navbar-logo">
+                <img src="{{ asset('images/Logo MAKOG.png') }}" alt="Logo MAKOG" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="navbar-title">MAKOG</div>
+        </div>
+        
+        <div class="navbar-actions">
+            <a href="{{ path('profile_form') }}" class="btn btn-light">
+                <i class="fas fa-arrow-left"></i>
+                <span>Retour</span>
+            </a>
+            <a href="{{ path('profile_form') }}" class="btn btn-light">
+                <i class="fas fa-edit"></i>
+                <span>Modifier</span>
+            </a>
+            
+            <!-- BOUTON SAUVEGARDER EN POST -->
+            <form action="{{ path('profile_save') }}" method="post" style="display: inline;">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    <span>Sauvegarder</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="profile-header">
+            <div class="logo-container">
+                <div class="app-logo">
+                    <img src="{{ asset('images/Logo MAKOG.png') }}" alt="Logo MAKOG" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <div class="app-name">MAKOG</div>
+            </div>
+        </div>
+        
+        <div class="profile-content">
+            <div class="profile-card">
+                <div class="profile-photo">
+                    {% if profile.photoFilename %}
+                        <img src="{{ asset('uploads/profiles/' ~ profile.photoFilename) }}" alt="{{ profile.name }}">
+                    {% else %}
+                        <img src="{{ asset('images/Logo MAKOG.png') }}" alt="Photo de profil par défaut">
+                    {% endif %}
+                </div>
+                
+                <div class="profile-details">
+                    <h1 class="profile-name">{{ profile.name }}</h1>
+                    <span class="profile-type">{{ profileType }}</span>
+                    
+                    <div class="specialty-tags">
+                        {% for specialty in profile.specialties %}
+                            <span class="specialty-tag">
+                                {{ 
+                                    specialty == 'psychologues' ? 'Psychologue' :
+                                    specialty == 'baby_sitter' ? 'Baby-sitter' :
+                                    specialty == 'infirmier' ? 'Infirmier' :
+                                    specialty == 'kine' ? 'Kinésithérapeute' :
+                                    specialty == 'dames_accompagnement' ? 'Dame d\'accompagnement' : specialty
+                                }}
+                            </span>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>{{ profile.address|default('Non renseigné') }}</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>{{ profile.phone }}</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>{{ profile.email }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Formation
+                </h2>
+                
+                {% if profile.education|length > 0 %}
+                    {% for edu in profile.education %}
+                        <div class="education-item">{{ edu }}</div>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: #999; font-style: italic;">Aucune formation renseignée.</p>
+                {% endif %}
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-briefcase"></i>
+                    Expérience
+                </h2>
+                
+                {% if profile.experience|length > 0 %}
+                    {% for exp in profile.experience %}
+                        <div class="experience-item">{{ exp }}</div>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: #999; font-style: italic;">Aucune expérience renseignée.</p>
+                {% endif %}
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-coins"></i>
+                    Tarifs
+                </h2>
+                
+                <div class="price-section">
+                    <div class="price-card">
+                        <h3 class="price-title">Consultation en Personne</h3>
+                        <div class="price-amount">
+                            {% if profile.inPersonPrice %}
+                                {{ profile.inPersonPrice }} TND
+                            {% else %}
+                                Non renseigné
+                            {% endif %}
+                        </div>
+                        <p class="price-desc">Consultation en cabinet à l'adresse indiquée</p>
+                    </div>
+                    
+                    {% if profile.onlinePrice %}
+                    <div class="price-card">
+                        <h3 class="price-title">Consultation en Ligne</h3>
+                        <div class="price-amount">{{ profile.onlinePrice }} TND</div>
+                        <p class="price-desc">Consultation par visioconférence</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                section.style.opacity = "0";
+                section.style.transform = "translateY(20px)";
+                section.style.transition = `opacity 0.5s ease ${0.1 * index}s, transform 0.5s ease ${0.1 * index}s`;
+            });
+            
+            function checkScroll() {
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.85) {
+                        section.style.opacity = "1";
+                        section.style.transform = "translateY(0)";
+                    }
+                });
+            }
+            checkScroll();
+            window.addEventListener('scroll', checkScroll);
+        });
+    </script>
+</body>
+</html>

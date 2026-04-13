@@ -1,0 +1,54 @@
+{# templates/psychologue/nouveau.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Psychologue{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h2 class="mb-4">Formulaire Psychologue</h2>
+
+    {{ form_start(form) }}
+    
+    <!-- Spécialités -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">Spécialités</div>
+        <div class="card-body">
+            {{ form_row(form.specialites) }}
+        </div>
+    </div>
+
+    <!-- Formation Académique -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">Formation Académique</div>
+        <div class="card-body">
+            {{ form_row(form.academicBackground) }}
+        </div>
+    </div>
+
+    <!-- Expérience Professionnelle -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning">Expérience Professionnelle</div>
+        <div class="card-body">
+            {{ form_row(form.professionalExperience) }}
+        </div>
+    </div>
+
+    <!-- Coordonnées -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">Adresse</div>
+                <div class="card-body">
+                    {{ form_row(form.address) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary btn-lg mt-4 w-100">Enregistrer</button>
+
+    {{ form_end(form) }}
+</div>
+{% endblock %}

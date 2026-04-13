@@ -1,0 +1,171 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reservation{% endblock %}
+
+{% block body %}
+<style>
+  .rf-wrap{min-height:100vh;background:#f5f7fb;padding:30px 12px}
+  .rf-card{max-width:860px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(16,24,40,.08);overflow:hidden}
+  .rf-head{padding:22px 22px 14px;border-bottom:1px solid #eef2f7;background:linear-gradient(135deg,#0ea5e9,#2563eb)}
+  .rf-head h1{margin:0;color:#fff;font-size:22px;font-weight:800}
+  .rf-head p{margin:6px 0 0;color:rgba(255,255,255,.9);font-size:13px}
+  .rf-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;color:#fff;font-size:12px;margin-top:10px}
+  .rf-badge strong{font-weight:900}
+  .rf-body{padding:22px}
+  .rf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:720px){.rf-grid{grid-template-columns:1fr}}
+  .rf-group label{display:block;font-weight:700;font-size:13px;color:#0f172a;margin:0 0 6px}
+  .rf-control{width:100%;padding:10px 12px;border:1px solid #dbe4f0;border-radius:12px;font-size:14px;outline:none;transition:.15s;background:#fff}
+  .rf-control:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+  .rf-help{font-size:12px;color:#64748b;margin-top:6px}
+  .rf-error{margin-top:6px;font-size:12px;color:#b91c1c}
+  .rf-section{margin-top:18px;padding-top:18px;border-top:1px dashed #e5eaf3}
+  .rf-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .rf-btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:14px;cursor:pointer}
+  .rf-primary{background:#2563eb;color:#fff}
+  .rf-primary:hover{filter:brightness(.95)}
+  .rf-ghost{background:#eef2ff;color:#1e40af;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+  .rf-ghost:hover{filter:brightness(.98)}
+  .rf-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .rf-mini{border:1px solid #e5eaf3;border-radius:14px;padding:12px;background:#fbfcff}
+  .rf-mini .k{font-size:12px;color:#64748b;font-weight:700}
+  .rf-mini .v{margin-top:4px;font-size:14px;color:#0f172a;font-weight:800}
+</style>
+
+<div class="rf-wrap">
+  <div class="rf-card">
+    <div class="rf-head">
+      <h1>Reservation Form</h1>
+      <p>Fill in your details to confirm your booking.</p>
+
+      {% if selectedService %}
+        <div class="rf-badge">Selected service: <strong>{{ selectedService }}</strong></div>
+      {% endif %}
+
+      {% set professionalName = app.request.query.get('professionalName') %}
+      {% if professionalName %}
+        <div class="rf-badge">Professional: <strong>{{ professionalName }}</strong></div>
+      {% endif %}
+    </div>
+
+    <div class="rf-body">
+      {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+      {% if form.vars.errors|length > 0 %}
+        <div class="rf-error">{{ form_errors(form) }}</div>
+      {% endif %}
+
+      <div class="rf-grid">
+        <div class="rf-group">
+          <label for="{{ form.name.vars.id }}">First Name</label>
+          {{ form_widget(form.name, {'attr': {'class':'rf-control', 'placeholder':'e.g. John'}}) }}
+          <div class="rf-error">{{ form_errors(form.name) }}</div>
+        </div>
+
+        <div class="rf-group">
+          <label for="{{ form.familyName.vars.id }}">Last Name</label>
+          {{ form_widget(form.familyName, {'attr': {'class':'rf-control', 'placeholder':'e.g. Doe'}}) }}
+          <div class="rf-error">{{ form_errors(form.familyName) }}</div>
+        </div>
+
+        <div class="rf-group">
+          <label for="{{ form.cin.vars.id }}">ID Number</label>
+          {{ form_widget(form.cin, {'attr': {'class':'rf-control', 'placeholder':'e.g. AB123456'}}) }}
+          <div class="rf-error">{{ form_errors(form.cin) }}</div>
+        </div>
+
+        <div class="rf-group">
+          <label>Phone</label>
+          <div class="rf-grid" style="grid-template-columns:160px 1fr;gap:10px">
+            {{ form_widget(form.countryCode, {'attr': {'class':'rf-control'}}) }}
+            {{ form_widget(form.phone, {'attr': {'class':'rf-control', 'placeholder':'Your phone number'}}) }}
+          </div>
+          <div class="rf-error">
+            {{ form_errors(form.countryCode) }}
+            {{ form_errors(form.phone) }}
+          </div>
+          <div class="rf-help">We’ll use this number to contact you if needed.</div>
+        </div>
+
+        <div class="rf-group">
+          <label for="{{ form.email.vars.id }}">Email</label>
+          {{ form_widget(form.email, {'attr': {'class':'rf-control', 'placeholder':'name@example.com'}}) }}
+          <div class="rf-error">{{ form_errors(form.email) }}</div>
+        </div>
+
+        <div class="rf-group">
+          <label for="{{ form.serviceName.vars.id }}">Service</label>
+          {{ form_widget(form.serviceName, {'attr': {'class':'rf-control', 'readonly':'readonly'}}) }}
+          <div class="rf-help">Auto-filled from your selection.</div>
+          <div class="rf-error">{{ form_errors(form.serviceName) }}</div>
+        </div>
+      </div>
+
+      <div class="rf-section">
+        <div class="rf-grid">
+          <div class="rf-group">
+            <label for="selectedDate">Reservation Date</label>
+            <input id="selectedDate" name="selectedDate" type="date" class="rf-control"
+                   min="{{ "now"|date("Y-m-d") }}" required>
+            <div class="rf-help">Choose a date from today onward.</div>
+          </div>
+
+          <div class="rf-group">
+            <label for="timeSlot">Time Slot</label>
+            <select id="timeSlot" name="timeSlot" class="rf-control">
+              <option value="">Select a time</option>
+              <option value="08:00-10:00">08:00 - 10:00</option>
+              <option value="10:00-12:00">10:00 - 12:00</option>
+              <option value="12:00-14:00">12:00 - 14:00</option>
+              <option value="14:00-16:00">14:00 - 16:00</option>
+              <option value="16:00-18:00">16:00 - 18:00</option>
+            </select>
+            <div class="rf-help">Optional but recommended.</div>
+          </div>
+        </div>
+
+        <div class="rf-summary">
+          <div class="rf-mini">
+            <div class="k">Selected Date</div>
+            <div class="v" id="previewDate">—</div>
+          </div>
+          <div class="rf-mini">
+            <div class="k">Selected Time</div>
+            <div class="v" id="previewTime">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rf-section">
+        <div class="rf-group">
+          <label for="{{ form.note.vars.id }}">Notes</label>
+          {{ form_widget(form.note, {'attr': {'class':'rf-control', 'rows':'4', 'placeholder':'Write details (optional)...'}}) }}
+          <div class="rf-error">{{ form_errors(form.note) }}</div>
+        </div>
+      </div>
+
+      <div class="rf-actions">
+        <button type="submit" class="rf-btn rf-primary">Book now</button>
+        <a href="{{ path('app_home') }}" class="rf-btn rf-ghost">Cancel</a>
+      </div>
+
+      {{ form_end(form) }}
+    </div>
+  </div>
+</div>
+
+<script>
+  const d = document.getElementById('selectedDate');
+  const t = document.getElementById('timeSlot');
+  const pD = document.getElementById('previewDate');
+  const pT = document.getElementById('previewTime');
+
+  function refreshPreview(){
+    pD.textContent = d.value ? d.value : '—';
+    pT.textContent = t.value ? t.options[t.selectedIndex].text : '—';
+  }
+  d.addEventListener('change', refreshPreview);
+  t.addEventListener('change', refreshPreview);
+  refreshPreview();
+</script>
+{% endblock %}

@@ -1,0 +1,667 @@
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Interface de Paiement</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: 'Segoe UI', Taurus, Geneva, Verdana, sans-serif;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				min-height: 100vh;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 20px;
+			}
+
+			.payment-container {
+				background: rgba(255, 255, 255, 0.95);
+				backdrop-filter: blur(10px);
+				border-radius: 20px;
+				padding: 40px;
+				box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+				max-width: 500px;
+				width: 100%;
+				border: 1px solid rgba(255, 255, 255, 0.2);
+			}
+
+			.payment-header {
+				text-align: center;
+				margin-bottom: 30px;
+			}
+
+			.payment-header h1 {
+				color: #333;
+				font-size: 28px;
+				margin-bottom: 10px;
+			}
+
+			.payment-header p {
+				color: #666;
+				font-size: 16px;
+			}
+
+			.order-summary {
+				background: #f8f9fa;
+				border-radius: 12px;
+				padding: 20px;
+				margin-bottom: 30px;
+				border: 1px solid #e9ecef;
+			}
+
+			.order-item {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				margin-bottom: 15px;
+				padding-bottom: 15px;
+				border-bottom: 1px solid #dee2e6;
+			}
+
+			.detail-group {
+				margin-bottom: 25px;
+				padding-bottom: 20px;
+				border-bottom: 1px solid #e9ecef;
+			}
+
+			.detail-group:last-child {
+				border-bottom: none;
+			}
+
+			.detail-group strong {
+				display: block;
+				margin-bottom: 12px;
+				color: #667eea;
+				font-size: 16px;
+			}
+
+			.total-line {
+				background: #f8f9ff;
+				padding: 12px;
+				border-radius: 8px;
+				margin-top: 10px;
+				font-size: 18px;
+			}
+
+			.payment-form {
+				display: none;
+				animation: fadeIn 0.3s ease-in;
+			}
+
+			.payment-form.active {
+				display: block;
+			}
+
+			@keyframes fadeIn {
+				from {
+					opacity: 0;
+					transform: translateY(20px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+
+			.form-group {
+				margin-bottom: 20px;
+			}
+
+			.form-group label {
+				display: block;
+				margin-bottom: 8px;
+				color: #333;
+				font-weight: 500;
+			}
+
+			.form-group input {
+				width: 100%;
+				padding: 12px 16px;
+				border: 2px solid #e9ecef;
+				border-radius: 8px;
+				font-size: 16px;
+				transition: all 0.3s ease;
+			}
+
+			.form-group input:focus {
+				outline: none;
+				border-color: #667eea;
+				box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+			}
+
+			.form-row {
+				display: flex;
+				gap: 15px;
+			}
+
+			.form-row .form-group {
+				flex: 1;
+			}
+
+			.payment-methods {
+				margin-bottom: 30px;
+			}
+
+			.payment-methods h3 {
+				margin-bottom: 15px;
+				color: #333;
+			}
+
+			.method-options {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+			}
+
+			.method-option {
+				flex: 1;
+				min-width: 120px;
+				padding: 15px;
+				border: 2px solid #e9ecef;
+				border-radius: 8px;
+				text-align: center;
+				cursor: pointer;
+				transition: all 0.3s ease;
+				background: white;
+			}
+
+			.method-option:hover {
+				border-color: #667eea;
+				transform: translateY(-2px);
+			}
+
+			.method-option.selected {
+				border-color: #667eea;
+				background: #f8f9ff;
+			}
+
+			.method-option img {
+				width: 30px;
+				height: 30px;
+				margin-bottom: 8px;
+			}
+
+			.btn {
+				width: 100%;
+				padding: 15px;
+				border: none;
+				border-radius: 8px;
+				font-size: 16px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: all 0.3s ease;
+				text-transform: uppercase;
+				letter-spacing: 0.5px;
+			}
+
+			.btn-primary {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+			}
+
+			.btn-primary:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+			}
+
+			.btn-primary:disabled {
+				opacity: 0.6;
+				cursor: not-allowed;
+				transform: none;
+			}
+
+			.security-info {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 10px;
+				margin-top: 20px;
+				color: #666;
+				font-size: 14px;
+			}
+
+			.loading {
+				display: none;
+				text-align: center;
+				padding: 20px;
+			}
+
+			.loading.active {
+				display: block;
+			}
+
+			.spinner {
+				width: 40px;
+				height: 40px;
+				border: 4px solid #f3f3f3;
+				border-top: 4px solid #667eea;
+				border-radius: 50%;
+				animation: spin 1s linear infinite;
+				margin: 0 auto 15px;
+			}
+
+			@keyframes spin {
+				0% {
+					transform: rotate(0deg);
+				}
+				100% {
+					transform: rotate(360deg);
+				}
+			}
+
+			.success-message {
+				display: none;
+				text-align: center;
+				padding: 20px;
+				color: #28a745;
+			}
+
+			.success-message.active {
+				display: block;
+			}
+
+			.error-message {
+				background: #f8d7da;
+				color: #721c24;
+				padding: 12px;
+				border-radius: 8px;
+				margin-bottom: 20px;
+				border: 1px solid #f5c6cb;
+				display: none;
+			}
+
+			.error-message.active {
+				display: block;
+			}
+
+			@media(max-width: 600px) {
+				.payment-container {
+					margin: 10px;
+					padding: 30px 20px;
+				}
+
+				.form-row {
+					flex-direction: column;
+					gap: 0;
+				}
+
+				.method-options {
+					flex-direction: column;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="payment-container">
+			<div class="payment-header">
+				<h1>💳 Finaliser le Paiement</h1>
+				<p>Sécurisé et chiffré</p>
+			</div>
+
+			<div class="order-summary">
+				<h3 style="margin-bottom: 15px; color: #333;">📅 Détails du Rendez-vous</h3>
+				<div class="appointment-details">
+					<div class="detail-group">
+						<strong>👤 Informations Client</strong>
+						<div class="order-item">
+							<span>Nom:</span>
+							<span id="clientName">{{data['name']}}</span>
+						</div>
+						<div class="order-item">
+							<span>Nom de famille:</span>
+							<span id="familyName">{{data['family_name']}}</span>
+						</div>
+						<div class="order-item">
+							<span>Téléphone:</span>
+							<span id="clientPhone">{{data['phone']}}</span>
+						</div>
+						<div class="order-item">
+							<span>Email:</span>
+							<span id="clientEmail">{{data['email']}}</span>
+						</div>
+						<div class="order-item">
+							<span>CIN:</span>
+							<span id="clientCIN">{{data['cin']}}</span>
+						</div>
+					</div>
+
+					<div class="detail-group">
+						<strong>📋 Détails de la Consultation</strong>
+						<div class="order-item">
+							<span>Service:</span>
+							<span id="serviceType">
+								{{ data['professional'] }}
+							</span>
+						</div>
+						<div class="order-item">
+							<span>Date:</span>
+							<span id="appointmentDate">{{data['date'] ? data.date|date('d F Y') : 'Non définie' }}</span>
+						</div>
+						<div class="order-item">
+							<span>Heure:</span>
+							<span id="appointmentTime">{{ data.time ? data.time : 'Non définie' }}</span>
+						</div>
+						<div class="order-item">
+							<span>Durée:</span>
+							<span id="duration">{{ data.duration ? data.duration ~ ' minutes' : 'Non définie' }}</span>
+						</div>
+					</div>
+
+					<div class="detail-group">
+						<strong>💰 Facturation</strong>
+						<div class="order-item">
+							<span>Prix de la consultation:</span>
+							<span id="subtotal">${{ data.tariff|number_format(2, '.', ',') }}</span>
+						</div>
+						<div class="order-item">
+							<span>TVA (20%):</span>
+							<span id="tax">${{ data.tva|number_format(2, '.', ',') }}</span>
+						</div>
+						<div class="order-item total-line">
+							<span>Total à payer:</span>
+							<span id="total">${{ data.total|number_format(2, '.', ',') }}</span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="error-message" id="errorMessage">
+				Une erreur est survenue. Veuillez réessayer.
+			</div>
+
+			<div class="payment-methods">
+				<h3>Méthode de paiement</h3>
+				<div class="method-options">
+					<div class="method-option selected" data-method="card">
+						<div>💳</div>
+						<div>Carte</div>
+					</div>
+					<div class="method-option" data-method="paypal">
+						<div>🅿</div>
+						<div>PayPal</div>
+					</div>
+					<div class="method-option" data-method="apple">
+						<div>🍎</div>
+						<div>Apple Pay</div>
+					</div>
+				</div>
+			</div>
+
+			<form id="paymentForm" class="payment-form active" method="POST">
+				<div class="form-group">
+					<label for="cardName">Nom sur la carte</label>
+					<input type="text" id="cardName" name="card[name]" required placeholder="Jean Dupont">
+				</div>
+
+				<div class="form-group">
+					<label for="cardNumber">Numéro de carte</label>
+					<input type="text" id="cardNumber" name="card[number]" required placeholder="4242 4242 4242 4242" maxlength="19">
+				</div>
+
+				<div class="form-row">
+					<div class="form-group">
+						<label for="expiryDate">Date d'expiration</label>
+						<input type="text" id="expiryDate" name="card[expiry]" required placeholder="MM/AA" maxlength="5">
+					</div>
+					<div class="form-group">
+						<label for="cvv">CVV</label>
+						<input type="text" id="cvv" name="card[cvc]" required placeholder="123" maxlength="4">
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label for="email">Email de confirmation</label>
+					<input type="email" id="email" name="email" required placeholder="jean.dupont@email.com">
+				</div>
+
+				<button type="submit" class="btn btn-primary" id="payButton">
+					💳 Payer €{{ data.total|number_format(2, '.', ' ') }}
+				</button>
+
+				<div class="security-info">
+					🔒 Paiement sécurisé SSL 256-bit
+				</div>
+			</form>
+
+
+			<div class="loading" id="loadingState">
+				<div class="spinner"></div>
+				<p>Traitement du paiement en cours...</p>
+			</div>
+
+			<div class="success-message" id="successMessage">
+				<h2>✅ Paiement Réussi!</h2>
+				<p>Votre commande a été traitée avec succès.</p>
+				<p>Un email de confirmation vous a été envoyé.</p>
+			</div>
+		</div>
+		{% block javascripts %}
+			 <script type="text/javascript">
+						             document.addEventListener('DOMContentLoaded', function () {
+						    // Initialize payment form with data from Twig
+						    function initializePayment() {
+						        // Pre-fill email in payment form
+						        document.getElementById('email').value = "{{ data.email }}";
+						    }
+						
+						    // Payment method selection
+						    document.querySelectorAll('.method-option').forEach(option => {
+						        option.addEventListener('click', function() {
+						            document.querySelectorAll('.method-option').forEach(opt => opt.classList.remove('selected'));
+						            this.classList.add('selected');
+						            
+						            const method = this.dataset.method;
+						            const paymentForm = document.getElementById('paymentForm');
+						            
+						            if (method === 'card') {
+						                paymentForm.classList.add('active');
+						            } else {
+						                paymentForm.classList.remove('active');
+						                if (method === 'paypal') {
+						                    processPayPalPayment();
+						                } else if (method === 'apple') {
+						                    processApplePayPayment();
+						                }
+						            }
+						        });
+						    });
+						
+						    // Auto-formatting for card inputs
+						    document.getElementById('cardNumber').addEventListener('input', function(e) {
+						        let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+						        let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+						        e.target.value = formattedValue;
+						    });
+						
+						    document.getElementById('expiryDate').addEventListener('input', function(e) {
+						        let value = e.target.value.replace(/\D/g, '');
+						        if (value.length >= 2) {
+						            value = value.substring(0, 2) + '/' + value.substring(2, 4);
+						        }
+						        e.target.value = value;
+						    });
+						
+						    document.getElementById('cvv').addEventListener('input', function(e) {
+						        e.target.value = e.target.value.replace(/[^0-9]/g, '');
+						    });
+						
+						    // Form submission
+						document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+			    e.preventDefault();
+			    
+			    if (!validateForm()) {
+			        return;
+			    }
+			    
+			    showLoading();
+			    
+			    try {
+			        // Prepare card data
+			        const number = document.getElementById('cardNumber').value.replace(/\s+/g, '');
+			        const expiry = document.getElementById('expiryDate').value.split('/');
+			        const cvc = document.getElementById('cvv').value;
+			        const expMonth = expiry[0];
+			        const expYear = `20${expiry[1]}`;
+			        const cardName = document.getElementById('cardName').value;
+			        const email = document.getElementById('email').value;
+			        
+			        // First create the payment record
+			        const createPaymentResponse = await fetch('/api/create-payment', {
+			            method: 'POST',
+			            headers: {
+			                'Content-Type': 'application/json',
+			            },
+			            body: JSON.stringify({
+			                professionalId: "{{ data.professional.id }}",
+			                name: "{{ data.name }}",
+			                family_name: "{{ data.family_name }}",
+			                phone: "{{ data.phone }}",
+			                email: "{{ data.email }}",
+			                cin: "{{ data.cin }}",
+			                date: "{{ data.date }}",
+			                time: "{{ data.time }}",
+			                duration: "{{ data.duration }}",
+			                tariff: "{{ data.tariff }}",
+			                tva: "{{ data.tva }}",
+			                total: "{{ data.total }}",
+			                payment_method_id: null // Will be set in confirm step
+			            })
+			        });
+			        
+			        const createPaymentResult = await createPaymentResponse.json();
+			        
+			        if (!createPaymentResponse.ok || !createPaymentResult.success) {
+			            throw new Error(createPaymentResult.error || "Failed to create payment record");
+			        }
+			        
+			        // Then validate the card
+			        const validateResponse = await fetch('/api/validate-card', {
+			            method: 'POST',
+			            headers: {
+			                'Content-Type': 'application/json',
+			            },
+			            body: JSON.stringify({
+			                number: number,
+			                exp_month: expMonth,
+			                exp_year: expYear,
+			                cvc: cvc
+			            })
+			        });
+			        
+			        const validateResult = await validateResponse.json();
+			        
+			        if (!validateResponse.ok || !validateResult.valid) {
+			            throw new Error(validateResult.error || "Card validation failed");
+			        }
+			        
+			        // Finally confirm the payment
+			        const confirmResponse = await fetch('/api/confirm-payment', {
+			            method: 'POST',
+			            headers: {
+			                'Content-Type': 'application/json',
+			            },
+			            body: JSON.stringify({
+			                payment_id: createPaymentResult.payment_id,
+			                payment_method_id: validateResult.payment_method_id
+			            })
+			        });
+			        
+			        const confirmResult = await confirmResponse.json();
+			        
+			        if (confirmResponse.ok && confirmResult.success) {
+			            if (confirmResult.status === 'succeeded') {
+			                showSuccess();
+			                setTimeout(() => {
+			                    window.location.href = '/payment-success?payment_id=' + createPaymentResult.payment_id;
+			                }, 3000);
+			            } else {
+			                // Payment failed but appointment is saved
+			                showError("Payment processing failed, but your appointment has been saved. Please try another payment method.");
+			                setTimeout(() => {
+			                    window.location.href = '/appointment-details?payment_id=' + createPaymentResult.payment_id;
+			                }, 3000);
+			            }
+			        } else {
+			            throw new Error(confirmResult.error || "Payment confirmation failed");
+			        }
+			    } catch (error) {
+			        console.error('Error:', error);
+			        showError(error.message || "Une erreur est survenue. Votre rendez-vous a été enregistré avec le statut 'en attente de paiement'.");
+			        // Even if payment fails, the appointment is saved
+			        setTimeout(() => {
+			            window.location.reload(); // Or redirect to appointment details
+			        }, 3000);
+			    }
+			});
+						
+						    // Form validation
+						    function validateForm() {
+						        const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+						        const expiryDate = document.getElementById('expiryDate').value;
+						        const cvv = document.getElementById('cvv').value;
+						        const email = document.getElementById('email').value;
+						        const cardName = document.getElementById('cardName').value;
+						        
+						        // Clear previous errors
+						        document.getElementById('errorMessage').classList.remove('active');
+						        
+						        if (!cardName || cardName.length < 3) {
+						            showError("Veuillez entrer un nom valide sur la carte");
+						            return false;
+						        }
+						        
+						        if (cardNumber.length < 13 || cardNumber.length > 19) {
+						            showError("Numéro de carte invalide");
+						            return false;
+						        }
+						        
+						        if (!/^\d{2}\/\d{2}$/.test(expiryDate)) {
+						            showError("Date d'expiration invalide (format MM/AA)");
+						            return false;
+						        }
+						        
+						        if (cvv.length < 3 || cvv.length > 4) {
+						            showError("CVV invalide (3 ou 4 chiffres requis)");
+						            return false;
+						        }
+						        
+						        if (!/^\S+@\S+\.\S+$/.test(email)) {
+						            showError("Email invalide");
+						            return false;
+						        }
+						        
+						        return true;
+						    }
+						
+						    // UI state functions
+						    function showLoading() {
+						        document.getElementById('paymentForm').classList.remove('active');
+						        document.getElementById('loadingState').classList.add('active');
+						        document.getElementById('errorMessage').classList.remove('active');
+						    }
+						
+						    function showSuccess() {
+						        document.getElementById('loadingState').classList.remove('active');
+						        document.getElementById('successMessage').classList.add('active');
+						    }
+						
+						    function showError(message) {
+						        document.getElementById('loadingState').classList.remove('active');
+						        document.getElementById('paymentForm').classList.add('active');
+						        document.getElementById('errorMessage').textContent = message;
+						        document.getElementById('errorMessage').classList.add('active');
+						    }
+						
+						    // Initialize on load
+						    initializePayment();
+						});
+						</script>
+		{% endblock %}
+	</body>
+</html>

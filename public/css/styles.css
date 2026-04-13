@@ -1,0 +1,547 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #051937, #004d7a, #008793, #00bf72);
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #004d7a;
+    font-size: 32px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+h1:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(to right, #051937, #008793);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #004d7a;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e6ed;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #008793;
+    box-shadow: 0 0 0 3px rgba(0, 135, 147, 0.2);
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #051937, #004d7a);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(to right, #004d7a, #008793);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 77, 122, 0.3);
+}
+
+.btn-secondary {
+    background-color: #e0e6ed;
+    color: #004d7a;
+    border: none;
+}
+
+.btn-secondary:hover {
+    background-color: #d0d8e2;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.profile-preview {
+    background: linear-gradient(135deg, #051937, #004d7a);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.menu-bar {
+    background: linear-gradient(to right, #004d7a, #008793);
+    padding: 15px;
+    border-radius: 15px 15px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-button {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    margin-right: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.menu-button:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.profile-content {
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 15px 0;
+    padding: 25px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.profile-pic {
+    position: absolute;
+    top: -40px;
+    right: 20px;
+    width: 90px;
+    height: 90px;
+    background-color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 3px solid #fff;
+}
+
+.profile-pic img {
+    width: 100%;
+    height: auto;
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 12px;
+    position: relative;
+    line-height: 1.5;
+}
+
+li:before {
+    content: "•";
+    position: absolute;
+    left: -20px;
+    color: #00bf72;
+    font-size: 22px;
+}
+
+.section {
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 20px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: #00bf72;
+}
+
+.profile-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.footer-button {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    margin: 0 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.footer-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.active-button {
+    background-color: #00bf72;
+    color: white;
+}
+
+.contact-info {
+    margin-top: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.contact-icon {
+    margin-right: 12px;
+    font-weight: bold;
+    color: #00bf72;
+    font-size: 18px;
+}
+
+#profilePhoto {
+    display: none;
+}
+
+.photo-label {
+    display: inline-block;
+    background: linear-gradient(to right, #004d7a, #008793);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.photo-label:hover {
+    background: linear-gradient(to right, #008793, #00bf72);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 135, 147, 0.3);
+}
+
+.welcome-message {
+    margin: 30px 0;
+    text-align: center;
+    font-size: 18px;
+    color: #004d7a;
+    line-height: 1.6;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.action-buttons .btn {
+    flex: 1;
+    margin: 0 10px;
+}
+
+/* Card elements for medical dashboard */
+.medical-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.medical-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #004d7a, #008793);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.card-title {
+    color: #004d7a;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-item {
+    background: linear-gradient(135deg, #f3f6f9, #e0e6ed);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #004d7a;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: #6b7c93;
+    font-size: 14px;
+}
+
+/* Medical appointment styles */
+.appointment {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #004d7a;
+}
+
+.appointment-info {
+    flex: 1;
+}
+
+.appointment-date {
+    font-weight: 600;
+    color: #004d7a;
+    margin-bottom: 5px;
+}
+
+.appointment-doctor {
+    color: #6b7c93;
+}
+
+.appointment-status {
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-upcoming {
+    background-color: rgba(0, 135, 147, 0.1);
+    color: #008793;
+}
+
+.status-completed {
+    background-color: rgba(0, 191, 114, 0.1);
+    color: #00bf72;
+}
+
+/* Healthcare provider section */
+.provider-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.provider-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.provider-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 15px;
+    background-color: #e0e6ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #004d7a;
+}
+
+.provider-info {
+    flex: 1;
+}
+
+.provider-name {
+    font-weight: 600;
+    color: #004d7a;
+    margin-bottom: 5px;
+}
+
+.provider-specialty {
+    color: #6b7c93;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.provider-rating {
+    color: #f9a825;
+}
+
+/* Medical dashboard navigation */
+.medical-nav {
+    background: linear-gradient(to right, #051937, #004d7a);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+}
+
+.nav-item {
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.nav-item.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.nav-item:hover {
+    color: white;
+}
+
+.nav-icon {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.nav-text {
+    font-size: 14px;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    
+    .profile-preview, .profile-preview * {
+        visibility: visible;
+    }
+    
+    .profile-preview {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+    
+    .action-buttons {
+        display: none;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons .btn {
+        margin: 5px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .profile-pic {
+        position: relative;
+        top: 0;
+        right: 0;
+        margin: 0 auto 20px;
+    }
+    
+    .menu-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .menu-button {
+        margin-right: 0;
+        width: 100%;
+    }
+}

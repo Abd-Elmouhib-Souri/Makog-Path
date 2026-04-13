@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services de santé - Makog path</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #40E0D0;
+            --secondary-color: #0C2D88;
+            --button-light: #6EF1E4;
+            --button-accent: #4AC7E0;
+            --text-dark: #1A2B44;
+            --white: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --neon-glow: 0 0 15px rgba(110, 241, 228, 0.7), 0 0 30px rgba(110, 241, 228, 0.4);
+            --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(110, 241, 228, 0.2), transparent 70%);
+            z-index: -1;
+            animation: gradientShift 20s infinite ease-in-out;
+        }
+
+        /* Particle Animation */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out;
+            opacity: 0.4;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 70px;
+            padding: 0 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .app-logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: contain;
+            box-shadow: var(--neon-glow);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .app-logo:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 0 25px rgba(110, 241, 228, 0.9);
+        }
+
+        .logo h1 {
+            font-size: 3.4rem;
+            font-weight: 900;
+            color: #E6FAF8;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.05em;
+            animation: titleFadeIn 2s ease forwards;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .header-auth {
+            display: flex;
+            gap: 30px;
+        }
+
+        .auth-button {
+            background: linear-gradient(90deg, var(--button-light), var(--button-accent));
+            color: var(--white);
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .auth-button:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--shadow);
+            background: linear-gradient(90deg, var(--button-accent), var(--button-light));
+        }
+
+        .auth-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transition: 0.6s;
+        }
+
+        .auth-button:hover::before {
+            left: 100%;
+        }
+
+        .service-description-header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 35px;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow);
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: breathe 6s infinite ease-in-out;
+        }
+
+        .service-description-header h3 {
+            color: var(--white);
+            margin: 0;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 600;
+            position: relative;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-description-header h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--button-light), var(--button-accent));
+            transition: width 0.5s ease;
+        }
+
+        .service-description-header:hover h3::after {
+            width: 100%;
+        }
+
+        .search-filter-bar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 60px;
+            padding: 18px 35px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: breathe 5s infinite ease-in-out;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            border: none;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            background: transparent;
+            color: var(--white);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .filter-dropdown {
+            background: var(--glass-bg);
+            border: none;
+            border-radius: 25px;
+            padding: 14px 20px;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            margin-left: 25px;
+            outline: none;
+            color: var(--white);
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .filter-dropdown:hover {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow);
+        }
+
+        .services-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            margin: 80px 0;
+            perspective: 1800px;
+        }
+
+        .service-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 320px;
+            position: relative;
+            animation: cascadeIn 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .service-wrapper:nth-child(1) { animation-delay: 0.2s; }
+        .service-wrapper:nth-child(2) { animation-delay: 0.4s; }
+        .service-wrapper:nth-child(3) { animation-delay: 0.6s; }
+        .service-wrapper:nth-child(4) { animation-delay: 0.8s; }
+        .service-wrapper:nth-child(5) { animation-delay: 1.0s; }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            width: 100%;
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow: var(--shadow);
+            transform-style: preserve-3d;
+            position: relative;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) rotateY(15deg) scale(1.05);
+            box-shadow: var(--neon-glow);
+            border: 2px solid var(--button-light);
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(110, 241, 228, 0.3), rgba(12, 45, 136, 0.3));
+            border-radius: 30px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 30px;
+            font-size: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.25) rotate(10deg);
+        }
+
+        .service-name {
+            font-weight: 700;
+            text-align: center;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-actions {
+            display: flex;
+            gap: 25px;
+            margin-top: 35px;
+            justify-content: center;
+        }
+
+        .action-btn {
+            background: linear-gradient(90deg, var(--button-light), var(--button-accent));
+            color: var(--white);
+            border: none;
+            border-radius: 35px;
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--shadow);
+            background: linear-gradient(90deg, var(--button-accent), var(--button-light));
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transition: 0.6s;
+        }
+
+        .action-btn:hover::before {
+            left: 100%;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 60px;
+            right: 60px;
+            z-index: 900;
+        }
+
+        .chatbot-button {
+            background: linear-gradient(135deg, var(--button-light), var(--button-accent));
+            color: var(--white);
+            border: none;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.3) rotate(25deg);
+            box-shadow: var(--shadow);
+            background: linear-gradient(135deg, var(--button-accent), var(--button-light));
+        }
+
+        .chatbot-button::before {
+            content: '';
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent 70%);
+            top: -50%;
+            left: -50%;
+            transition: all 0.6s ease;
+        }
+
+        .chatbot-button:hover::before {
+            top: -20%;
+            left: -20%;
+        }
+
+        .chatbot-button::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(110, 241, 228, 0.3), transparent);
+            border-radius: 50%;
+            animation: cometTrail 3s infinite ease-in-out;
+        }
+
+        .chatbot-icon {
+            font-size: 42px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pulse-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(110, 241, 228, 0.6);
+            z-index: 1;
+            animation: pulse 3s infinite;
+        }
+
+        .chatbot-label {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            color: var(--white);
+            padding: 14px 30px;
+            border-radius: 35px;
+            font-size: 16px;
+            font-weight: 600;
+            white-space: nowrap;
+            top: -70px;
+            right: 0;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .chatbot-container:hover .chatbot-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-wrapper.hidden {
+            display: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            display: none;
+        }
+
+        .service-description {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: var(--neon-glow);
+            z-index: 1000;
+            max-width: 600px;
+            width: 90%;
+            display: none;
+            opacity: 0;
+            transition: all 0.5s ease;
+            border: 2px solid rgba(110, 241, 228, 0.4);
+        }
+
+        .service-description.active {
+            display: block;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .service-description h3 {
+            margin-top: 0;
+            color: var(--white);
+            font-size: 2.2rem;
+            font-weight: 700;
+            border-bottom: 3px solid var(--button-light);
+            padding-bottom: 18px;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, var(--button-light), var(--white));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGlow 3s infinite ease-in-out;
+        }
+
+        .service-description p {
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.2rem;
+        }
+
+        .service-description ul {
+            padding-left: 35px;
+            margin-top: 25px;
+        }
+
+        .service-description li {
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.1rem;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: var(--white);
+            transition: transform 0.4s ease;
+        }
+
+        .close-btn:hover {
+            transform: rotate(360deg);
+        }
+
+        @keyframes cascadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(60px) rotateY(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.3;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+        }
+
+        @keyframes textGlow {
+            0% {
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                text-shadow: 2px 2px 12px rgba(110, 241, 228, 0.8);
+            }
+            100% {
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        @keyframes breathe {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes cometTrail {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes titleFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles">
+        <div class="particle" style="top: 10%; left: 20%; animation-delay: 0s;"></div>
+        <div class="particle" style="top: 30%; left: 70%; animation-delay: 2s;"></div>
+        <div class="particle" style="top: 50%; left: 10%; animation-delay: 4s;"></div>
+        <div class="particle" style="top: 80%; left: 90%; animation-delay: 6s;"></div>
+        <div class="particle" style="top: 20%; left: 50%; animation-delay: 8s;"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="{{ asset('images/Logo MAKOG.png') }}" class="app-logo" alt="MAKOG Logo">
+                <h1>Makog path</h1>
+            </div>
+            <div class="nav-controls">
+                <div class="header-auth">
+                    <a href="{{ path('app_home') }}" class="auth-button">Back</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="service-description-header">
+            <h3 id="service-header-text">Hover over a service to see its description</h3>
+        </div>
+        
+        <div class="search-filter-bar">
+            <input type="text" class="search-input" id="search-input" placeholder="Search for services...">
+            <select class="filter-dropdown" id="filter-dropdown">
+                <option value="all">All Services</option>
+                <option value="medical">Medical</option>
+                <option value="mental">Mental Health</option>
+                <option value="support">Support Services</option>
+            </select>
+        </div>
+        
+        <div class="services-grid" id="services-grid">
+            <div class="service-wrapper" data-category="medical" data-name="physiotherapist">
+                <div class="service-card" data-service="physiotherapist">
+                    <div class="service-icon">🏃‍♂</div>
+                    <div class="service-name">Physiotherapist</div>
+                </div>
+                <div class="service-actions">
+                    <button class="action-btn details-btn" data-service="physiotherapist">
+                        <span>✓</span> Details
+                    </button>
+                    <a href="{{ path('app_physio') }}" class="action-btn conseil-btn">
+                        <span>💬</span> view services
+                    </a>
+                </div>
+            </div>
+            
+            <div class="service-wrapper" data-category="mental" data-name="psychologist">
+                <div class="service-card" data-service="psychologist">
+                    <div class="service-icon">🧠</div>
+                    <div class="service-name">Psychologist</div>
+                </div>
+                <div class="service-actions">
+                    <button class="action-btn details-btn" data-service="psychologist">
+                        <span>✓</span> Details
+                    </button>
+                    <a href="{{ path('app_psycho') }}" class="action-btn conseil-btn">
+                        <span>💬</span> view services
+                    </a>
+                </div>
+            </div>
+            
+            <div class="service-wrapper" data-category="support" data-name="babysitter">
+                <div class="service-card" data-service="babysitter">
+                    <div class="service-icon">👶</div>
+                    <div class="service-name">Babysitter</div>
+                </div>
+                <div class="service-actions">
+                    <button class="action-btn details-btn" data-service="babysitter">
+                        <span>✓</span> Details
+                    </button>
+                    <a href="{{ path('service_babysitter') }}" class="action-btn conseil-btn">
+                        <span>💬</span> view services
+                    </a>
+                </div>
+            </div>
+            
+            <div class="service-wrapper" data-category="medical" data-name="nurse">
+                <div class="service-card" data-service="nurse">
+                    <div class="service-icon">👩‍⚕</div>
+                    <div class="service-name">Nurse</div>
+                </div>
+                <div class="service-actions">
+                    <button class="action-btn details-btn" data-service="nurse">
+                        <span>✓</span> Details
+                    </button>
+                    <a href="{{ path('app_nurse') }}" class="action-btn conseil-btn">
+                        <span>💬</span> view services
+                    </a>
+                </div>
+            </div>
+            
+            <div class="service-wrapper" data-category="support" data-name="caregiver">
+                <div class="service-card" data-service="caregiver">
+                    <div class="service-icon">🤝</div>
+                    <div class="service-name">Companion caregiver</div>
+                </div>
+                <div class="service-actions">
+                    <button class="action-btn details-btn" data-service="caregiver">
+                        <span>✓</span> Details
+                    </button>
+                    <a href="{{ path('app_aidant') }}" class="action-btn conseil-btn">
+                        <span>💬</span> view services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="chatbot-container">
+        <div class="chatbot-label">AI Health Assistant</div>
+        <a href="{{ path('app_chat') }}" class="chatbot-button" id="medical-chatbot">
+            <div class="pulse-effect"></div>
+            <span class="chatbot-icon">🩺</span>
+        </a>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="service-description" id="physiotherapist-description">
+        <button class="close-btn">×</button>
+        <h3>Physiotherapist</h3>
+        <p>Our physiotherapists are specialized in rehabilitation, pain management, and improving physical mobility. They use techniques like manual therapy, exercises, and education to help you recover from injuries or manage chronic conditions.</p>
+        <p>Our services include:</p>
+        <ul>
+            <li>Sports injury rehabilitation</li>
+            <li>Post-surgical recovery</li>
+            <li>Chronic pain management</li>
+            <li>Posture correction</li>
+            <li>Movement assessment</li>
+        </ul>
+    </div>
+    
+    <div class="service-description" id="psychologist-description">
+        <button class="close-btn">×</button>
+        <h3>Psychologist</h3>
+        <p>Our licensed psychologists offer therapy and counseling services to help with mental health issues, emotional challenges, and personal development. They provide a safe space for addressing anxiety, depression, stress, and other psychological concerns.</p>
+        <p>Our services include:</p>
+        <ul>
+            <li>Individual therapy</li>
+            <li>Couples counseling</li>
+            <li>Cognitive-behavioral therapy</li>
+            <li>Stress management</li>
+            <li>Trauma recovery</li>
+        </ul>
+    </div>
+    
+    <div class="service-description" id="babysitter-description">
+        <button class="close-btn">×</button>
+        <h3>Babysitter</h3>
+        <p>Our experienced babysitters provide reliable childcare in your home. They ensure your children's safety, engage them in age-appropriate activities, and follow your specific instructions for meals, bedtime routines, and other care requirements.</p>
+        <p>Our services include:</p>
+        <ul>
+            <li>After-school care</li>
+            <li>Evening babysitting</li>
+            <li>Weekend care</li>
+            <li>Educational activities</li>
+            <li>Special needs care</li>
+        </ul>
+    </div>
+    
+    <div class="service-description" id="nurse-description">
+        <button class="close-btn">×</button>
+        <h3>Nurse</h3>
+        <p>Our qualified nurses provide medical care, administer medications, monitor vital signs, and manage treatments. They offer personalized healthcare services either at home or in clinical settings, ensuring professional medical support.</p>
+        <p>Our services include:</p>
+        <ul>
+            <li>Medication administration</li>
+            <li>Wound care</li>
+            <li>Post-surgical care</li>
+            <li>Chronic disease management</li>
+            <li>Vital signs monitoring</li>
+        </ul>
+    </div>
+    
+    <div class="service-description" id="caregiver-description">
+        <button class="close-btn">×</button>
+        <h3>Companion Caregiver</h3>
+        <p>Our companion caregivers provide emotional support and assistance with daily activities for seniors or individuals needing companionship. They help with meal preparation, light housekeeping, transportation to appointments, and engaging social interaction.</p>
+        <p>Our services include:</p>
+        <ul>
+            <li>Companionship and conversation</li>
+            <li>Light housekeeping</li>
+            <li>Meal preparation</li>
+            <li>Medication reminders</li>
+            <li>Transportation assistance</li>
+        </ul>
+    </div>
+
+    <script>
+        // Service descriptions
+        const serviceDescriptions = {
+            'physiotherapist': 'Rehabilitation and pain management specialists to improve your mobility and quality of life.',
+            'psychologist': 'Mental health support and therapy for emotional well-being and personal growth.',
+            'babysitter': 'Reliable childcare in your home with age-appropriate activities and personalized care.',
+            'nurse': 'Professional medical care at home or in clinical settings with personalized attention.',
+            'caregiver': 'Support and assistance for seniors with daily activities and compassionate companionship.'
+        };
+
+        // Header description functions
+        function showHeaderDescription(description) {
+            const headerText = document.getElementById('service-header-text');
+            headerText.textContent = description;
+            
+            const header = document.querySelector('.service-description-header');
+            header.style.background = 'rgba(255, 255, 255, 0.25)';
+            header.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.3)';
+            header.style.transform = 'translateY(8px) scale(1.02)';
+        }
+
+        function resetHeaderDescription() {
+            const headerText = document.getElementById('service-header-text');
+            headerText.textContent = 'Hover over a service to see its description';
+            
+            const header = document.querySelector('.service-description-header');
+            header.style.background = 'rgba(255, 255, 255, 0.12)';
+            header.style.boxShadow = '0 12px 35px rgba(0, 0, 0, 0.25)';
+            header.style.transform = 'translateY(0) scale(1)';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            const filterDropdown = document.getElementById('filter-dropdown');
+            const serviceWrappers = document.querySelectorAll('.service-wrapper');
+            
+            function filterServices() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const categoryFilter = filterDropdown.value;
+                
+                serviceWrappers.forEach(wrapper => {
+                    const serviceName = wrapper.getAttribute('data-name').toLowerCase();
+                    const serviceCategory = wrapper.getAttribute('data-category');
+                    
+                    const matchesSearch = serviceName.includes(searchTerm);
+                    const matchesCategory = categoryFilter === 'all' || serviceCategory === categoryFilter;
+                    
+                    if (matchesSearch && matchesCategory) {
+                        wrapper.classList.remove('hidden');
+                    } else {
+                        wrapper.classList.add('hidden');
+                    }
+                });
+            }
+            
+            searchInput.addEventListener('input', filterServices);
+            filterDropdown.addEventListener('change', filterServices);
+            
+            // Modal functionality
+            const overlay = document.getElementById('overlay');
+            const detailButtons = document.querySelectorAll('.details-btn');
+            const closeButtons = document.querySelectorAll('.close-btn');
+            
+            detailButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const serviceType = this.getAttribute('data-service');
+                    const description = document.getElementById(serviceType + '-description');
+                    description.classList.add('active');
+                    overlay.style.display = 'block';
+                });
+            });
+            
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const description = this.closest('.service-description');
+                    description.classList.remove('active');
+                    overlay.style.display = 'none';
+                });
+            });
+            
+            overlay.addEventListener('click', function() {
+                const activeDescription = document.querySelector('.service-description.active');
+                if (activeDescription) {
+                    activeDescription.classList.remove('active');
+                    overlay.style.display = 'none';
+                }
+            });
+            
+            // Service card hover effects
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const service = this.getAttribute('data-service');
+                    showHeaderDescription(serviceDescriptions[service]);
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    resetHeaderDescription();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

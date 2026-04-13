@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Booking View{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .booking-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background: #fff;
+            border: 1px solid #ddd;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="booking-container">
+        <h1>Booking View</h1>
+        <p>Reservation ID: {{ reservationId|default('Not available') }}</p>
+        <p>Name: {{ name|default('Not provided') }}</p>
+        <p>Family Name: {{ familyName|default('Not provided') }}</p>
+        <p>CIN: {{ cin|default('Not provided') }}</p>
+        <p>Phone: {{ phone|default('Not provided') }}</p>
+        <p>Email: {{ email|default('Not provided') }}</p>
+        <p>Selected Date: {{ selectedDate|default('Not selected')|date('Y-m-d') }}</p>
+    </div>
+{% endblock %}

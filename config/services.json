@@ -1,0 +1,39 @@
+{
+    "infirmier": {
+      "name": "Infirmier",
+      "icon": "nurse.png",
+      "route": "service_nurse",
+      "position": { "x": 50, "y": 80 }
+    },
+    "babysitter": {
+      "name": "Babysitter",
+      "icon": "babysitter.png",
+      "route": "service_babysitter",
+      "position": { "x": 250, "y": 80 }
+    },
+    "psychologue": {
+      "name": "Psychologue",
+      "icon": "psycho.png",
+      "route": "service_psycho",
+      "position": { "x": 450, "y": 80 }
+    },
+    "kiné": {
+      "name": "Kinésithérapeute",
+      "icon": "physio.png",
+      "route": "service_physio",
+      "position": { "x": 50, "y": 220 }
+    },
+    "aidant": {
+      "name": "Aidant",
+      "icon": "aidant.png",
+      "route": "service_aidant",
+      "position": { "x": 250, "y": 220 }
+    },
+    "clinique": {
+      "name": "Clinique",
+      "icon": "clinic.png",
+      "route": "app_clinique",
+      "position": { "x": 450, "y": 220 }
+    }
+  }
+  

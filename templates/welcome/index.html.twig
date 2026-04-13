@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAKOG PATH - Elegant Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap');
+        
+        :root {
+            --primary-blue: #2d4273;
+            --secondary-blue: #3b5998;
+            --accent-teal: #1BCFC0;
+            --dark-text: #222;
+            --white: #ffffff;
+            --light-gray: #f2f2f2;
+            --animation-speed: 0.3s;
+            --gradient-bg: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-gray);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--dark-text);
+            position: relative;
+        }
+
+        /* Header Navigation */
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid rgba(27, 207, 192, 0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .nav-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 3rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: transform var(--animation-speed) ease;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(59, 89, 152, 0.2);
+            transition: all var(--animation-speed) ease;
+        }
+
+        .logo-container:hover .logo-icon {
+            box-shadow: 0 8px 30px rgba(27, 207, 192, 0.3);
+            transform: scale(1.1);
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all var(--animation-speed) ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-teal);
+            transition: width var(--animation-speed) ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-teal);
+        }
+
+        .cta-button {
+            background: var(--gradient-bg);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            transition: all var(--animation-speed) ease;
+            box-shadow: 0 4px 20px rgba(59, 89, 152, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(27, 207, 192, 0.3);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 10rem 3rem 6rem;
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            min-height: 90vh;
+            position: relative;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--dark-text);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .hero-highlight {
+            color: var(--accent-teal);
+            font-weight: 600;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-bg);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all var(--animation-speed) ease;
+            box-shadow: 0 4px 20px rgba(59, 89, 152, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(27, 207, 192, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all var(--animation-speed) ease;
+            border: 2px solid var(--accent-teal);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-teal);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(27, 207, 192, 0.2);
+        }
+
+        .hero-visual {
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .visual-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(59, 89, 152, 0.1);
+            border: 1px solid rgba(27, 207, 192, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-bg);
+        }
+
+        .service-preview {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .service-item {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all var(--animation-speed) ease;
+            cursor: pointer;
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            background: var(--accent-teal);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(27, 207, 192, 0.2);
+        }
+
+        .service-item i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+            transition: all var(--animation-speed) ease;
+        }
+
+        .service-item:hover i {
+            color: var(--white);
+        }
+
+        .service-item h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            transition: all var(--animation-speed) ease;
+        }
+
+        .service-item:hover h4 {
+            color: var(--white);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 6rem 3rem;
+            background: var(--white);
+            margin: 4rem 0;
+        }
+
+        .features-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            margin-bottom: 4rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--light-gray);
+            padding: 3rem;
+            border-radius: 20px;
+            transition: all var(--animation-speed) ease;
+            border: 1px solid rgba(27, 207, 192, 0.2);
+            text-align: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            background: var(--white);
+            box-shadow: 0 10px 30px rgba(27, 207, 192, 0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-bg);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all var(--animation-speed) ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+            box-shadow: 0 4px 20px rgba(27, 207, 192, 0.3);
+        }
+
+        .feature-icon i {
+            color: var(--white);
+            font-size: 24px;
+        }
+
+        .feature-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--dark-text);
+            line-height: 1.7;
+            opacity: 0.8;
+        }
+
+        /* Floating Animation */
+        .floating-shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 12s ease-in-out infinite;
+            color: var(--accent-teal);
+        }
+
+        .floating-shape:nth-child(1) {
+            top: 15%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            top: 65%;
+            right: 5%;
+            animation-delay: 4s;
+        }
+
+        .floating-shape:nth-child(3) {
+            bottom: 15%;
+            left: 25%;
+            animation-delay: 8s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-section {
+                grid-template-columns: 1fr;
+                padding: 8rem 2rem 4rem;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .service-preview {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .brand-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Shapes -->
+    <div class="floating-shape">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="40" fill="currentColor"/>
+        </svg>
+    </div>
+    <div class="floating-shape">
+        <svg width="100" height="100" viewBox="0 0 100 100">
+            <rect x="25" y="25" width="50" height="50" rx="10" fill="currentColor"/>
+        </svg>
+    </div>
+    <div class="floating-shape">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+            <polygon points="40,15 65,65 15,65" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <img src="icons/LogoMAKOG.png" alt="MAKOG PATH Logo">
+                </div>
+                <div class="brand-text">MAKOG PATH</div>
+            </div>
+            
+            <nav class="nav-menu">
+              
+               
+              
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Your <span class="hero-highlight">Health</span> at Home, 
+                Our <span class="hero-highlight">Priority</span>
+            </h1>
+            <p class="hero-subtitle">
+                MAKOG Path is your all-in-one solution for booking professional in-home services with ease and confidence. Whether you need a nurse, psychologist, babysitter, physiotherapist, or caregiver, our app connects you with trusted professionals tailored to your needs.
+            </p>
+            
+            <div class="hero-buttons">
+                <a href="{{ path('app_signup') }}" class="btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Get Started Now
+                </a>
+                <a href="{{ path('app_login') }}" class="btn-secondary">
+                    <i class="fas fa-play"></i>
+                    Sign in
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card">
+                <div class="service-preview">
+                    <div class="service-item">
+                        <i class="fas fa-user-nurse"></i>
+                        <h4>Nursing Care</h4>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-brain"></i>
+                        <h4>Psychology</h4>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-baby"></i>
+                        <h4>Childcare</h4>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-dumbbell"></i>
+                        <h4>Physiotherapy</h4>
+                    </div>
+                    <a href="{{ path('app_imc') }}" class="service-item">
+                        <i class="fas fa-leaf"></i>
+                        <h4>LifeStyle Service</h4>
+                    </a>
+                    <a href="{{ path('app_contact') }}" class="service-item">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Contact</h4>
+                    </a>
+                </div>
+                
+                <div style="text-align: center; color: var(--dark-text); font-size: 1rem;">
+                    <i class="fas fa-calendar-check" style="color: var(--accent-teal); margin-right: 0.75rem;"></i>
+                    Book in just a few clicks
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="services">
+        <div class="features-container">
+            <h2 class="section-title">Why Choose MAKOG PATH?</h2>
+            <p class="section-subtitle">
+                MAKOG Path is your all-in-one solution for booking professional in-home services with ease and confidence. Whether you need a nurse to provide medical care, administer medications, and monitor vital signs; a psychologist for therapy and counseling to address mental health challenges like anxiety or stress; a babysitter to ensure your children's safety with reliable childcare and engaging activities; a physiotherapist for rehabilitation, pain management, and improved mobility; or a companion caregiver to offer emotional support, companionship, and assistance with daily activities for seniors, our app connects you with trusted professionals tailored to your needs. Simply select your desired service, choose a qualified professional, fill out a quick form for the visit, pick a convenient date and time from our intuitive calendar, and complete your booking with secure payment—all in just a few clicks. Experience personalized care at home with MAKOG Path, where convenience meets quality.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Guaranteed Security</h3>
+                    <p class="feature-description">
+                        All our professionals are verified, certified and insured. 
+                        Your safety and that of your loved ones is our absolute priority.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="feature-title">24/7 Availability</h3>
+                    <p class="feature-description">
+                        Responsive customer service and professionals available according to your schedule. 
+                        Medical emergencies handled quickly.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Intuitive Application</h3>
+                    <p class="feature-description">
+                        Modern and easy-to-use interface. Book, manage and track 
+                        all your appointments from your smartphone.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="feature-title">Premium Quality</h3>
+                    <p class="feature-description">
+                        Carefully selected professionals, rated by our clients. 
+                        Satisfaction guarantee or full refund.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="feature-title">Human Approach</h3>
+                    <p class="feature-description">
+                        Beyond technical care, our professionals provide 
+                        listening, kindness and personalized support.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="feature-title">Secure Payment</h3>
+                    <p class="feature-description">
+                        Encrypted transactions, multiple payment methods accepted. 
+                        Transparent billing with no hidden fees.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer les cartes de fonctionnalités
+        document.querySelectorAll('.feature-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = all 0.6s ease ${index * 0.1}s;
+            observer.observe(card);
+        });
+
+        // Animation des éléments de service au hover
+        document.querySelectorAll('.service-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Smooth scroll pour les liens de navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation du logo au clic
+        document.querySelector('.logo-container').addEventListener('click', function() {
+            const icon = this.querySelector('.logo-icon');
+            icon.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                icon.style.transform = 'scale(1)';
+            }, 300);
+        });
+    </script>
+</body>
+</html>

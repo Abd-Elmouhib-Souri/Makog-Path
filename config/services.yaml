@@ -1,0 +1,39 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    # Remove if not using PDO sessions
+    Symfony\Component\HttpFoundation\Session\SessionInterface:
+        arguments:
+            - '@doctrine.dbal.default_connection'
+        factory: ['@session.factory', 'createSession']
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+            - '../src/Tests/'
+            # Ensure this is removed: - '../src/Controller/'
+
+    App\Security\CustomSuccessHandler:
+        arguments:
+            $router: '@router'
+
+    App\Controller\:
+        resource: '../src/Controller/'
+        tags: ['controller.service_arguments']
+        public: true
+        bind:
+            $session: '@Symfony\Component\HttpFoundation\Session\SessionInterface'
+
+parameters:
+    photos_directory: '%kernel.project_dir%/public/uploads//profiles'
+    calendar_url: 'https://your-calendar-api-endpoint'
+
+
+   
+   

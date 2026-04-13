@@ -1,0 +1,15 @@
+.service-title {
+    color: #4169E1;
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 10px; /* Conserver cet espacement */
+}
+
+/* Ajouter pour les images manquantes */
+.placeholder-icon {
+    width: 70px;
+    height: 70px;
+    background: #4169E1;
+    border-radius: 50%;
+    margin: 0 auto;
+}

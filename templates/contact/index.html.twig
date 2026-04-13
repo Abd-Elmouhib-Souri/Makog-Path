@@ -1,0 +1,437 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact Us - MAKOG PATH{% endblock %}
+
+{% block body %}
+<style>
+    /* Import fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Indie+Flower&family=Roboto:wght@400;500&display=swap');
+
+    /* Basic resets */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Indie Flower', 'Roboto', sans-serif;
+        background: linear-gradient(135deg, #87CEEB 0%, #FFFFFF 100%);
+        color: #1E90FF;
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+        font-size: 28px; /* Maximized as per IMC template */
+    }
+
+    /* Shimmering water effect at the top */
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(90deg, #87CEEB, #4682B4, #87CEEB);
+        background-size: 200% 100%;
+        animation: shimmerWater 5s infinite ease-in-out;
+        z-index: -1;
+        clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+    }
+
+    /* Animated bubbles in the background */
+    body::after {
+        content: '';
+        position: absolute;
+        top: 20%;
+        left: 10%;
+        width: 20px;
+        height: 20px;
+        background: rgba(135, 206, 235, 0.4);
+        border-radius: 50%;
+        box-shadow: 50px 100px rgba(135, 206, 235, 0.3),
+                    100px 50px rgba(135, 206, 235, 0.5),
+                    150px 150px rgba(135, 206, 235, 0.2);
+        animation: bubbleFloat 4s infinite ease-in-out;
+    }
+
+    /* Hero section styling */
+    .hero-contact {
+        padding: 50px 0;
+        background: #FFFFFF;
+        text-align: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        border-bottom: 4px wavy #4682B4;
+        position: relative;
+        animation: fadeInSparkle 1.2s ease-in-out;
+    }
+
+    .hero-contact::before {
+        content: '';
+        position: absolute;
+        top: 25px;
+        left: 20px;
+        width: 30px;
+        height: 30px;
+        background: radial-gradient(circle, #87CEEB 20%, transparent 70%);
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: bubblePulse 3s infinite alternate;
+    }
+
+    .hero-contact::after {
+        content: '';
+        position: absolute;
+        bottom: 25px;
+        right: 20px;
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle, #4682B4 30%, transparent 70%);
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: bubblePulse 2s infinite alternate 1s;
+    }
+
+    .hero-contact h1 {
+        font-size: 4.5rem; /* Maximized as per IMC template */
+        font-weight: 400;
+        color: #1E90FF;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+        text-shadow: 1px 1px 3px rgba(30, 144, 255, 0.3);
+    }
+
+    .hero-contact p {
+        font-size: 2rem; /* Increased for better readability */
+        color: #4682B4;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Contact section layout */
+    .contact-section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        display: flex;
+        gap: 30px;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .contact-section::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 50px;
+        height: 50px;
+        background: radial-gradient(circle, rgba(135, 206, 235, 0.3) 20%, transparent 70%);
+        border-radius: 50%;
+        animation: rippleWave 3s infinite ease-in-out;
+    }
+
+    /* Contact form */
+    .contact-form {
+        flex: 1;
+        background-color: #FFFFFF;
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 8px 20px rgba(30, 144, 255, 0.15);
+        border: 3px dashed #87CEEB;
+        animation: bubbleBounce 0.9s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-form::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 15px;
+        height: 15px;
+        background: radial-gradient(circle, #4682B4 40%, transparent 70%);
+        border-radius: 50%;
+        opacity: 0.5;
+    }
+
+    .contact-form label {
+        font-weight: 500;
+        color: #1E90FF;
+        margin-bottom: 0.5rem;
+        display: block;
+        font-size: 2rem; /* Maximized as per IMC template */
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #87CEEB;
+        border-radius: 15px;
+        font-size: 1.8rem; /* Maximized as per IMC template */
+        color: #2e4a47;
+        background: #F0F8FF;
+        margin-bottom: 1.2rem;
+        transition: all 0.3s ease;
+        box-shadow: inset 0 2px 4px rgba(135, 206, 235, 0.2);
+    }
+
+    .contact-form textarea {
+        height: 150px;
+        resize: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+        outline: none;
+        border-color: #1E90FF;
+        box-shadow: 0 0 0 4px rgba(30, 144, 255, 0.1), inset 0 2px 4px rgba(135, 206, 235, 0.2);
+        background: #FFFFFF;
+    }
+
+    .contact-form .btn-primary {
+        background: linear-gradient(135deg, #1E90FF, #4682B4);
+        color: #FFFFFF;
+        padding: 0.9rem 2.5rem;
+        border-radius: 30px;
+        border: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(30, 144, 255, 0.4);
+        position: relative;
+        overflow: hidden;
+        font-size: 1.8rem; /* Maximized as per IMC template */
+        display: block;
+        margin: 0 auto;
+    }
+
+    .contact-form .btn-primary::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -20px;
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle, #FFFFFF 30%, transparent 70%);
+        border-radius: 50%;
+        transform: translateY(-50%);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    .contact-form .btn-primary:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(30, 144, 255, 0.6);
+        background: linear-gradient(135deg, #4682B4, #1E90FF);
+    }
+
+    .contact-form .btn-primary:hover::after {
+        left: 50%;
+        opacity: 1;
+    }
+
+    /* Flash message styling */
+    .alert-success {
+        background-color: #E6F0FA;
+        padding: 15px;
+        border-radius: 15px;
+        border: 2px dotted #87CEEB;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #1E90FF;
+        font-size: 1.8rem;
+        animation: fadeInWave 0.6s ease;
+    }
+
+    /* Contact info block */
+    .contact-info {
+        flex: 1;
+        background: linear-gradient(135deg, #E6F0FA, #FFFFFF);
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 8px 20px rgba(30, 144, 255, 0.15);
+        border: 3px solid #4682B4;
+        animation: pearlGlow 1.5s ease infinite;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-info::before {
+        content: '';
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        width: 25px;
+        height: 25px;
+        background: radial-gradient(circle, #FFFFFF 30%, #87CEEB 70%);
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(135, 206, 235, 0.8);
+        opacity: 0.8;
+    }
+
+    .contact-info h3 {
+        font-size: 2.8rem; /* Maximized as per IMC template */
+        color: #1E90FF;
+        margin-bottom: 1rem;
+        text-align: center;
+        text-shadow: 1px 1px 2px rgba(135, 206, 235, 0.3);
+    }
+
+    .contact-info p {
+        font-size: 1.8rem; /* Maximized as per IMC template */
+        color: #4682B4;
+        margin-bottom: 0.8rem;
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .contact-info p i {
+        position: absolute;
+        left: 0;
+        top: 5px;
+        color: #87CEEB;
+        font-size: 1.5rem;
+    }
+
+    /* Animations */
+    @keyframes shimmerWater {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    @keyframes bubbleFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    @keyframes bubblePulse {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.2); }
+    }
+
+    @keyframes rippleWave {
+        0% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+        100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+    }
+
+    @keyframes fadeInSparkle {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes bubbleBounce {
+        0% { transform: scale(0.9); opacity: 0; }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeInWave {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pearlGlow {
+        0%, 100% { box-shadow: 0 8px 20px rgba(30, 144, 255, 0.15); }
+        50% { box-shadow: 0 8px 20px rgba(30, 144, 255, 0.4); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .contact-section {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hero-contact h1 {
+            font-size: 3.5rem;
+        }
+
+        .hero-contact p {
+            font-size: 1.6rem;
+        }
+
+        .contact-form, .contact-info {
+            padding: 25px;
+        }
+
+        .contact-form label {
+            font-size: 1.8rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            font-size: 1.6rem;
+        }
+
+        .contact-form .btn-primary {
+            padding: 0.7rem 2rem;
+            font-size: 1.6rem;
+        }
+
+        .contact-info h3 {
+            font-size: 2.4rem;
+        }
+
+        .contact-info p {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+
+<section class="hero-contact">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>
+            We are here to help! Fill out the form below or contact us directly using our contact details.
+        </p>
+    </div>
+</section>
+
+<section class="contact-section">
+    <!-- Left Block: Contact Form -->
+    <div class="contact-form">
+        {% for message in app.flashes('success') %}
+            <div class="alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_label(form.nom, 'Name') }}
+                {{ form_widget(form.nom, {'attr': {'placeholder': 'Your name'}}) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.email, 'Email') }}
+                {{ form_widget(form.email, {'attr': {'placeholder': 'your@email.com'}}) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.sujet, 'Subject') }}
+                {{ form_widget(form.sujet, {'attr': {'placeholder': 'Subject of your message'}}) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.message, 'Message') }}
+                {{ form_widget(form.message, {'attr': {'placeholder': 'Your message'}}) }}
+            </div>
+            <div class="text-center">
+                {{ form_widget(form.submit, {'label': 'Send Message'}) }}
+            </div>
+        {{ form_end(form, {'render_rest': false}) }}
+    </div>
+
+    <!-- Right Block: Contact Information -->
+    <div class="contact-info">
+        <h3>Our Contact Details</h3>
+        <p><i class="fas fa-phone"></i> Phone: <a href="tel:+20207165">20207165</a>, <a href="tel:+58816451">58816451</a>, <a href="tel:+9555229">95552229</a></p>
+        <p><i class="fas fa-map-marker-alt"></i> Address: Cité Omrane, Monastir 5000</p>
+    </div>
+</section>
+{% endblock %}

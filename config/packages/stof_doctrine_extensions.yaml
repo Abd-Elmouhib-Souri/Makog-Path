@@ -1,0 +1,6 @@
+stof_doctrine_extensions:
+    default_locale: fr
+    orm:
+        default:
+            sluggable: true      # ← slug automatique (ali-ben-tounes-8f3a)
+            timestampable: true  # ← updatedAt automatique

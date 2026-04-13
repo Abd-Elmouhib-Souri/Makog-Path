@@ -1,0 +1,223 @@
+{# templates/test/notifications.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Test des Notifications{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">🔔 Test du Système de Notifications</h3>
+                </div>
+                <div class="card-body">
+                    
+                    {# Section Test Simple #}
+                    <div class="mb-5">
+                        <h5 class="text-primary">📧 Test Notification Simple</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="testEmail" class="form-label">Email de test :</label>
+                                    <input type="email" 
+                                           class="form-control" 
+                                           id="testEmail" 
+                                           placeholder="votre-email@example.com"
+                                           value="test@example.com">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="testPhone" class="form-label">Téléphone (optionnel) :</label>
+                                    <input type="tel" 
+                                           class="form-control" 
+                                           id="testPhone" 
+                                           placeholder="+33123456789">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="sendTestNotification()">
+                            <i class="fas fa-paper-plane me-2"></i>Envoyer Test
+                        </button>
+                    </div>
+
+                    <hr>
+                    
+                    {# Section Simulation Réservation #}
+                    <div class="mb-4">
+                        <h5 class="text-success">🎯 Simulation Complète de Réservation</h5>
+                        <p class="text-muted">Simule une réservation complète avec notification automatique</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="simEmail" class="form-label">Email client :</label>
+                                    <input type="email" 
+                                           class="form-control" 
+                                           id="simEmail" 
+                                           placeholder="client@example.com"
+                                           value="client@example.com">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="simPhone" class="form-label">Téléphone client :</label>
+                                    <input type="tel" 
+                                           class="form-control" 
+                                           id="simPhone" 
+                                           placeholder="+33123456789">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-success" onclick="simulateReservation()">
+                            <i class="fas fa-calendar-check me-2"></i>Simuler Réservation
+                        </button>
+                    </div>
+
+                    <hr>
+
+                    {# Section Résultats #}
+                    <div id="results" class="mt-4" style="display: none;">
+                        <h5>Résultats :</h5>
+                        <div id="resultContent" class="alert"></div>
+                    </div>
+
+                    {# Indicateur de chargement #}
+                    <div id="loading" class="text-center mt-3" style="display: none;">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Envoi en cours...</span>
+                        </div>
+                        <p class="mt-2">Envoi en cours...</p>
+                    </div>
+
+                </div>
+            </div>
+
+            {# Instructions #}
+            <div class="card mt-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">ℹ️ Instructions</h5>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        <li><strong>Email de test :</strong> Utilisez votre vraie adresse email pour recevoir les notifications</li>
+                        <li><strong>SMS (optionnel) :</strong> Configurez Twilio dans votre .env pour tester les SMS</li>
+                        <li><strong>Logs :</strong> Vérifiez les logs Symfony pour le debug : <code>tail -f var/log/dev.log</code></li>
+                        <li><strong>Configuration :</strong> Assurez-vous que MAILER_DSN est configuré dans .env</li>
+                    </ol>
+                    
+                    <div class="alert alert-warning mt-3">
+                        <strong>⚠️ Important :</strong> En développement, utilisez des emails de test ou configurez un service comme Mailtrap pour éviter d'envoyer de vrais emails.
+                    </div>
+                </div>
+            </div>
+
+            {# Bouton retour #}
+            <div class="mt-4 text-center">
+                <a href="{{ path('app_home') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Fonction pour envoyer une notification de test
+async function sendTestNotification() {
+    const email = document.getElementById('testEmail').value;
+    const phone = document.getElementById('testPhone').value;
+    
+    if (!email) {
+        showResult('Veuillez saisir un email', 'danger');
+        return;
+    }
+    
+    showLoading(true);
+    
+    try {
+        const response = await fetch('/api/test-notification', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email, phone })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showResult(`✅ ${result.message}`, 'success');
+        } else {
+            showResult(`❌ ${result.message}`, 'danger');
+        }
+    } catch (error) {
+        showResult('❌ Erreur de connexion: ' + error.message, 'danger');
+    }
+    
+    showLoading(false);
+}
+
+// Fonction pour simuler une réservation
+async function simulateReservation() {
+    const email = document.getElementById('simEmail').value;
+    const phone = document.getElementById('simPhone').value;
+    
+    if (!email) {
+        showResult('Veuillez saisir un email client', 'danger');
+        return;
+    }
+    
+    showLoading(true);
+    
+    try {
+        const response = await fetch('/api/simulate-reservation', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email, phone })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            let message = `✅ ${result.message}<br><br>`;
+            message += '<strong>Détails de la réservation simulée :</strong><br>';
+            message += `• Professionnel: ${result.reservation_data.professional_name}<br>`;
+            message += `• Date: ${result.reservation_data.appointment_date}<br>`;
+            message += `• Heure: ${result.reservation_data.appointment_time}<br>`;
+            message += `• Service: ${result.reservation_data.service}<br>`;
+            message += `• Durée: ${result.reservation_data.duration}`;
+            
+            showResult(message, 'success');
+        } else {
+            showResult(`❌ ${result.message}`, 'danger');
+        }
+    } catch (error) {
+        showResult('❌ Erreur de connexion: ' + error.message, 'danger');
+    }
+    
+    showLoading(false);
+}
+
+// Afficher/masquer le chargement
+function showLoading(show) {
+    document.getElementById('loading').style.display = show ? 'block' : 'none';
+}
+
+// Afficher les résultats
+function showResult(message, type) {
+    const resultsDiv = document.getElementById('results');
+    const contentDiv = document.getElementById('resultContent');
+    
+    contentDiv.innerHTML = message;
+    contentDiv.className = `alert alert-${type}`;
+    resultsDiv.style.display = 'block';
+    
+    // Faire défiler vers les résultats
+    resultsDiv.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+{% endblock %}

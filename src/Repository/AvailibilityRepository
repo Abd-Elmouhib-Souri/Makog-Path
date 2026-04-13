@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Repository;
+
+use App\Entity\Availibility;
+use App\Entity\Professional;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
+
+class AvailibilityRepository extends ServiceEntityRepository
+{
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, Availibility::class);
+    }
+    
+    public function findAvailableSlotsByProfessional(Professional $professional, \DateTime $startDate, \DateTime $endDate)
+    {
+        return $this->createQueryBuilder('a')
+            ->where('a.professional = :professional')
+            ->andWhere('a.startTime >= :startDate')
+            ->andWhere('a.endTime <= :endDate')
+            ->andWhere('a.isBooked = :isBooked')
+            ->setParameter('professional', $professional)
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->setParameter('isBooked', false)
+            ->orderBy('a.startTime', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+}

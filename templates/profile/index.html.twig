@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer votre profil professionnel{% endblock %}
+
+{% block body %}
+    <h1>Bienvenue sur le créateur de profil professionnel</h1>
+    
+    <div class="welcome-message">
+        <p>Créez facilement votre profil professionnel pour présenter vos services à vos clients potentiels.</p>
+        <p>Remplissez simplement le formulaire et obtenez une page de profil professionnelle en quelques clics.</p>
+    </div>
+    
+    <div class="action-buttons">
+        <a href="{{ path('profile_form') }}" class="btn btn-primary">Commencer</a>
+    </div>
+{% endblock %}

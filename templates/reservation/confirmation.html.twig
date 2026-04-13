@@ -1,0 +1,134 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Booking Confirmation{% endblock %}
+
+{% block body %}
+<div class="container">
+    <header class="header">
+        <div class="header-left">
+            <a href="{{ path('app_services') }}" class="btn btn-back">Home</a>
+        </div>
+        <h1 class="header-title">Booking Confirmation</h1>
+        <div class="header-right">
+            <a href="{{ path('app_contact') }}" class="btn btn-contact">Contact</a>
+        </div>
+    </header>
+
+    {% for message in app.flashes('success') %}
+        <div class="flash-message success">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="flash-message error">{{ message }}</div>
+    {% endfor %}
+
+    <div class="confirmation-container">
+        <h2>Thank You for Your Booking!</h2>
+        <p>Your booking for <strong>{{ serviceName }}</strong> has been confirmed.</p>
+        <p>Reservation ID: {{ reservationId }}</p>
+        <!-- If you need professionalId, it would need to be passed from BabysitterController or session -->
+        <a href="{{ path('app_services') }}" class="btn btn-back">Return to Services</a>
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary-color: #4a90e2;
+        --secondary-color: #f5f7fa;
+        --text-color: #333;
+        --background-gradient: linear-gradient(135deg, #e0f7fa, #ffffff);
+    }
+
+    body {
+        background: var(--background-gradient);
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .header-title {
+        font-size: 2.5rem;
+        color: var(--text-color);
+        text-align: center;
+        flex-grow: 1;
+    }
+
+    .header-left, .header-right {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: var(--primary-color);
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        text-decoration: none;
+    }
+
+    .btn:hover {
+        background-color: #357abd;
+        transform: translateY(-2px);
+    }
+
+    .confirmation-container {
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .confirmation-container h2 {
+        font-size: 2rem;
+        color: var(--text-color);
+        margin-bottom: 20px;
+    }
+
+    .confirmation-container p {
+        font-size: 1.2rem;
+        color: #666;
+        margin-bottom: 10px;
+    }
+
+    .flash-message {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        text-align: center;
+    }
+
+    .flash-message.success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .flash-message.error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    @media (max-width: 768px) {
+        .header {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+</style>
+{% endblock %}

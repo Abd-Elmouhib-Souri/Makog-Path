@@ -1,0 +1,455 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Service Lifestyle - IMC{% endblock %}
+
+{% block body %}
+<style>
+    /* Import a whimsical font */
+    @import url('https://fonts.googleapis.com/css2?family=Indie+Flower&family=Roboto:wght@400;500&display=swap');
+
+    /* Basic resets and font */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Indie Flower', 'Roboto', sans-serif;
+        background: linear-gradient(135deg, #87CEEB 0%, #FFFFFF 100%);
+        color: #1E90FF;
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* Shimmering water effect at the top */
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(90deg, #87CEEB, #4682B4, #87CEEB);
+        background-size: 200% 100%;
+        animation: shimmerWater 5s infinite ease-in-out;
+        z-index: -1;
+        clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+    }
+
+    /* Animated bubbles in the background */
+    body::after {
+        content: '';
+        position: absolute;
+        top: 20%;
+        left: 10%;
+        width: 20px;
+        height: 20px;
+        background: rgba(135, 206, 235, 0.4);
+        border-radius: 50%;
+        box-shadow: 50px 100px rgba(135, 206, 235, 0.3), 
+                    100px 50px rgba(135, 206, 235, 0.5), 
+                    150px 150px rgba(135, 206, 235, 0.2);
+        animation: bubbleFloat 4s infinite ease-in-out;
+    }
+
+    /* Hero section styling */
+    .hero-lifestyle {
+        padding: 50px 0;
+        background: #FFFFFF;
+        text-align: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        border-bottom: 4px wavy #4682B4;
+        position: relative;
+        animation: fadeInSparkle 1.2s ease-in-out;
+    }
+
+    .hero-lifestyle::before {
+        content: '';
+        position: absolute;
+        top: 25px;
+        left: 20px;
+        width: 30px;
+        height: 30px;
+        background: radial-gradient(circle, #87CEEB 20%, transparent 70%);
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: bubblePulse 3s infinite alternate;
+    }
+
+    .hero-lifestyle::after {
+        content: '';
+        position: absolute;
+        bottom: 25px;
+        right: 20px;
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle, #4682B4 30%, transparent 70%);
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: bubblePulse 2s infinite alternate 1s;
+    }
+
+    .hero-lifestyle h1 {
+        font-size: 2.8rem;
+        font-weight: 400;
+        color: #1E90FF;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+        text-shadow: 1px 1px 3px rgba(30, 144, 255, 0.3);
+    }
+
+    .emergency-number {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #4682B4;
+        margin-bottom: 1rem;
+        display: inline-block;
+        transition: color 0.3s ease;
+    }
+
+    .emergency-number:hover {
+        color: #1E90FF;
+    }
+
+    .hero-lifestyle p {
+        font-size: 1.1rem;
+        color: #4682B4;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Two-block layout */
+    .content-section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        display: flex;
+        gap: 30px;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    /* Animated wave ripple between blocks */
+    .content-section::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 50px;
+        height: 50px;
+        background: radial-gradient(circle, rgba(135, 206, 235, 0.3) 20%, transparent 70%);
+        border-radius: 50%;
+        animation: rippleWave 3s infinite ease-in-out;
+    }
+
+    /* Left block: Form */
+    .form-block {
+        flex: 1;
+        background-color: #FFFFFF;
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 8px 20px rgba(30, 144, 255, 0.15);
+        border: 3px dashed #87CEEB;
+        animation: bubbleBounce 0.9s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .form-block::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 15px;
+        height: 15px;
+        background: radial-gradient(circle, #4682B4 40%, transparent 70%);
+        border-radius: 50%;
+        opacity: 0.5;
+    }
+
+    .form-block label {
+        font-weight: 500;
+        color: #1E90FF;
+        margin-bottom: 0.5rem;
+        display: block;
+        font-size: 1rem;
+    }
+
+    .form-block input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #87CEEB;
+        border-radius: 15px;
+        font-size: 1.1rem;
+        color: #2e4a47;
+        background: #F0F8FF;
+        margin-bottom: 1.2rem;
+        transition: all 0.3s ease;
+        box-shadow: inset 0 2px 4px rgba(135, 206, 235, 0.2);
+    }
+
+    .form-block input:focus {
+        outline: none;
+        border-color: #1E90FF;
+        box-shadow: 0 0 0 4px rgba(30, 144, 255, 0.1), inset 0 2px 4px rgba(135, 206, 235, 0.2);
+        background: #FFFFFF;
+    }
+
+    .form-block .btn-primary {
+        background: linear-gradient(135deg, #1E90FF, #4682B4);
+        color: #FFFFFF;
+        padding: 0.9rem 2.5rem;
+        border-radius: 30px;
+        border: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(30, 144, 255, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .form-block .btn-primary::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -20px;
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle, #FFFFFF 30%, transparent 70%);
+        border-radius: 50%;
+        transform: translateY(-50%);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    .form-block .btn-primary:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(30, 144, 255, 0.6);
+        background: linear-gradient(135deg, #4682B4, #1E90FF);
+    }
+
+    .form-block .btn-primary:hover::after {
+        left: 50%;
+        opacity: 1;
+    }
+
+    /* Right block: Lifestyle tips */
+    .tips-block {
+        flex: 1;
+        background: linear-gradient(135deg, #E6F0FA, #FFFFFF);
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 8px 20px rgba(30, 144, 255, 0.15);
+        border: 3px solid #4682B4;
+        animation: pearlGlow 1.5s ease infinite;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .tips-block::before {
+        content: '';
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        width: 25px;
+        height: 25px;
+        background: radial-gradient(circle, #FFFFFF 30%, #87CEEB 70%);
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(135, 206, 235, 0.8);
+        opacity: 0.8;
+    }
+
+    .tips-block h3 {
+        font-size: 1.8rem;
+        color: #1E90FF;
+        margin-bottom: 1rem;
+        text-align: center;
+        text-shadow: 1px 1px 2px rgba(135, 206, 235, 0.3);
+    }
+
+    .tips-block ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .tips-block li {
+        font-size: 1rem;
+        color: #4682B4;
+        margin-bottom: 0.8rem;
+        position: relative;
+        padding-left: 25px;
+    }
+
+    .tips-block li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        background: #87CEEB;
+        border-radius: 50%;
+    }
+
+    /* IMC result section */
+    .imc-result {
+        background-color: #E6F0FA;
+        padding: 25px;
+        border-radius: 20px;
+        margin-top: 1.5rem;
+        text-align: center;
+        border: 2px dotted #87CEEB;
+        animation: fadeInWave 0.6s ease;
+        position: relative;
+    }
+
+    .imc-result::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 15px;
+        height: 15px;
+        background: radial-gradient(circle, #FFFFFF 30%, #4682B4 70%);
+        border-radius: 50%;
+        opacity: 0.7;
+        animation: sparkle 2s infinite;
+    }
+
+    .imc-result h4 {
+        font-size: 2.1rem;
+        font-weight: 500;
+        color: #1E90FF;
+        margin-bottom: 0.5rem;
+        text-shadow: 1px 1px 2px rgba(135, 206, 235, 0.3);
+    }
+
+    .imc-result p {
+        font-size: 1rem;
+        color: #4682B4;
+    }
+
+    /* Animations */
+    @keyframes shimmerWater {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    @keyframes bubbleFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    @keyframes bubblePulse {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.2); }
+    }
+
+    @keyframes rippleWave {
+        0% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+        100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+    }
+
+    @keyframes fadeInSparkle {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes bubbleBounce {
+        0% { transform: scale(0.9); opacity: 0; }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeInWave {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sparkle {
+        0%, 100% { transform: scale(1); opacity: 0.7; }
+        50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    @keyframes pearlGlow {
+        0%, 100% { box-shadow: 0 8px 20px rgba(30, 144, 255, 0.15); }
+        50% { box-shadow: 0 8px 20px rgba(30, 144, 255, 0.4); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .content-section {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hero-lifestyle h1 {
+            font-size: 2.2rem;
+        }
+
+        .form-block, .tips-block {
+            padding: 25px;
+        }
+
+        .form-block .btn-primary {
+            padding: 0.7rem 2rem;
+        }
+    }
+</style>
+
+<section class="hero-lifestyle">
+    <div class="container">
+        <h1>Lifestyle Service</h1>
+        <a href="tel:+197" class="emergency-number">197</a>
+        <p>
+            Dive into a world of wellness with services like fitness training, nutrition guidance, stress relief, and more—tailored just for you!
+        </p>
+    </div>
+</section>
+
+<section class="content-section">
+    <!-- Left Block: IMC Form -->
+    <div class="form-block">
+        {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_label(form.poids, 'Poids (en kg)') }}
+                {{ form_widget(form.poids, {'attr': {'placeholder': '75'}}) }}
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.taille, 'Taille (en m)') }}
+                {{ form_widget(form.taille, {'attr': {'placeholder': '1.84'}}) }}
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Calculer</button>
+            </div>
+        {{ form_end(form) }}
+
+        {% if imc is not null %}
+            <div class="imc-result mt-4">
+                <h4>Votre IMC est : <strong>{{ imc }}</strong></h4>
+                <p class="mt-3">{{ feedback }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Right Block: Lifestyle Tips -->
+    <div class="tips-block">
+        <h3>Tips for a Healthy Lifestyle</h3>
+        <ul>
+            <li>Stay hydrated—drink 8 glasses of water daily to keep your body energized.</li>
+            <li>Aim for 30 minutes of exercise 5 days a week to maintain a healthy IMC.</li>
+            <li>Eat balanced meals with plenty of fruits, veggies, and lean proteins to fuel your adventures.</li>
+            <li>Practice mindfulness or meditation to reduce stress.</li>
+            <li>Get 7-8 hours of sleep each night to recharge.</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,211 @@
+<?php
+// src/Repository/BookingRepository.php
+namespace App\Repository;
+
+use App\Entity\Booking;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
+use DateTime;
+
+/**
+ * @extends ServiceEntityRepository<Booking>
+ *
+ * @method Booking|null find($id, $lockMode = null, $lockVersion = null)
+ * @method Booking|null findOneBy(array $criteria, array $orderBy = null)
+ * @method Booking[]    findAll()
+ * @method Booking[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ */
+class BookingRepository extends ServiceEntityRepository
+{
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, Booking::class);
+    }
+
+    public function save(Booking $entity, bool $flush = false): void
+    {
+        $this->getEntityManager()->persist($entity);
+
+        if ($flush) {
+            $this->getEntityManager()->flush();
+        }
+    }
+
+    public function remove(Booking $entity, bool $flush = false): void
+    {
+        $this->getEntityManager()->remove($entity);
+
+        if ($flush) {
+            $this->getEntityManager()->flush();
+        }
+    }
+
+    /**
+     * Find bookings for a specific date range
+     */
+    public function findByDateRange(DateTime $startDate, DateTime $endDate): array
+    {
+        return $this->createQueryBuilder('b')
+            ->andWhere('b.reservationDate >= :startDate')
+            ->andWhere('b.reservationDate <= :endDate')
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->orderBy('b.reservationDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Find bookings for a specific client email
+     */
+    public function findByClientEmail(string $email): array
+    {
+        return $this->createQueryBuilder('b')
+            ->andWhere('b.clientEmail = :email')
+            ->setParameter('email', $email)
+            ->orderBy('b.reservationDate', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Find upcoming bookings
+     */
+    public function findUpcoming(?DateTime $fromDate = null): array
+    {
+        if (!$fromDate) {
+            $fromDate = new DateTime();
+        }
+
+        return $this->createQueryBuilder('b')
+            ->andWhere('b.reservationDate >= :fromDate')
+            ->setParameter('fromDate', $fromDate)
+            ->orderBy('b.reservationDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Find bookings by payment status
+     */
+    public function findByPaymentStatus(bool $isPaid): array
+    {
+        return $this->createQueryBuilder('b')
+            ->andWhere('b.isPaid = :isPaid')
+            ->setParameter('isPaid', $isPaid)
+            ->orderBy('b.reservationDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Find bookings for today
+     */
+    public function findTodayBookings(): array
+    {
+        $today = new DateTime('today');
+        $tomorrow = new DateTime('tomorrow');
+        
+        return $this->createQueryBuilder('b')
+            ->andWhere('b.reservationDate >= :today')
+            ->andWhere('b.reservationDate < :tomorrow')
+            ->setParameter('today', $today)
+            ->setParameter('tomorrow', $tomorrow)
+            ->orderBy('b.reservationDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Find bookings for a specific day
+     */
+    public function findByDay(DateTime $date): array
+    {
+        $startOfDay = clone $date;
+        $startOfDay->setTime(0, 0, 0);
+        
+        $endOfDay = clone $date;
+        $endOfDay->setTime(23, 59, 59);
+        
+        return $this->createQueryBuilder('b')
+            ->andWhere('b.reservationDate >= :startOfDay')
+            ->andWhere('b.reservationDate <= :endOfDay')
+            ->setParameter('startOfDay', $startOfDay)
+            ->setParameter('endOfDay', $endOfDay)
+            ->orderBy('b.reservationDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Search for bookings with multiple criteria
+     */
+    public function search(array $criteria): array
+    {
+        $qb = $this->createQueryBuilder('b');
+        
+        if (isset($criteria['clientName'])) {
+            $qb->andWhere('b.clientName LIKE :clientName')
+               ->setParameter('clientName', '%' . $criteria['clientName'] . '%');
+        }
+        
+        if (isset($criteria['clientEmail'])) {
+            $qb->andWhere('b.clientEmail = :clientEmail')
+               ->setParameter('clientEmail', $criteria['clientEmail']);
+        }
+        
+        if (isset($criteria['clientPhone'])) {
+            $qb->andWhere('b.clientPhone LIKE :clientPhone')
+               ->setParameter('clientPhone', '%' . $criteria['clientPhone'] . '%');
+        }
+        
+        if (isset($criteria['isPaid']) && $criteria['isPaid'] !== null) {
+            $qb->andWhere('b.isPaid = :isPaid')
+               ->setParameter('isPaid', $criteria['isPaid']);
+        }
+        
+        if (isset($criteria['startDate'])) {
+            $qb->andWhere('b.reservationDate >= :startDate')
+               ->setParameter('startDate', $criteria['startDate']);
+        }
+        
+        if (isset($criteria['endDate'])) {
+            $qb->andWhere('b.reservationDate <= :endDate')
+               ->setParameter('endDate', $criteria['endDate']);
+        }
+        
+        $qb->orderBy('b.reservationDate', 'ASC');
+        
+        return $qb->getQuery()->getResult();
+    }
+
+    /**
+     * Count bookings by date range
+     */
+    public function countByDateRange(DateTime $startDate, DateTime $endDate): int
+    {
+        return $this->createQueryBuilder('b')
+            ->select('COUNT(b.id)')
+            ->andWhere('b.reservationDate >= :startDate')
+            ->andWhere('b.reservationDate <= :endDate')
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
+     * Find bookings with pagination
+     */
+    public function findPaginated(int $page = 1, int $limit = 10): array
+    {
+        $query = $this->createQueryBuilder('b')
+            ->orderBy('b.reservationDate', 'DESC')
+            ->getQuery();
+            
+        $query->setFirstResult(($page - 1) * $limit)
+              ->setMaxResults($limit);
+              
+        return $query->getResult();
+    }
+}

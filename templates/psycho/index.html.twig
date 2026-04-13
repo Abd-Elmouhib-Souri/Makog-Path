@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #40E0D0, #0C2D88);
+            min-height: 100vh;
+        }
+
+        .root-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 100px 0 40px;
+            position: relative;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+            backdrop-filter: blur(3px);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-20vh) translateX(100px); opacity: 0; }
+        }
+
+        .header-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+            background: rgba(12, 45, 136, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-button {
+            background: rgba(12, 45, 136, 0.8);
+            color: white;
+            border-radius: 20px;
+            padding: 12px 25px;
+            border: none;
+            font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-button:disabled {
+            background: rgba(12, 45, 136, 0.5);
+            cursor: not-allowed;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .header-button:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .header-button:not(:disabled):hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            background: rgba(25, 63, 160, 0.9);
+        }
+
+        .header-button:not(:disabled):hover:before {
+            left: 0;
+            opacity: 1;
+        }
+
+        .services-list-container {
+            width: 90%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            z-index: 2;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        .service-item {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            padding: 25px 20px;
+            position: relative;
+            cursor: pointer;
+            z-index: 2;
+            animation: fadeIn 0.6s ease forwards;
+            animation-delay: calc(var(--index) * 0.15s);
+            opacity: 0;
+            transform-style: preserve-3d;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) rotateX(10deg); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); }
+        }
+
+        .service-item:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            background: linear-gradient(135deg, #FFFFFF, #E1F5FE);
+            height: 280px;
+        }
+
+        .service-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            background: rgba(64, 224, 208, 0.15);
+            border-radius: 50%;
+            padding: 15px;
+            transition: all 0.4s ease;
+        }
+
+        .service-item:hover .service-icon-wrapper {
+            transform: scale(1.15) translateY(-5px);
+            background: rgba(12, 45, 136, 0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            max-width: 50px;
+            max-height: 50px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+            transition: all 0.4s ease;
+        }
+
+        .service-item:hover .service-icon {
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .service-title {
+            color: #0C2D88;
+            font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+            font-size: 18px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .service-title:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #40E0D0;
+            transition: width 0.4s ease;
+        }
+
+        .service-item:hover .service-title {
+            color: #0C2D88;
+            transform: translateY(-5px);
+        }
+
+        .service-item:hover .service-title:after {
+            width: 60%;
+        }
+
+        .service-description {
+            color: #607D8B;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+            opacity: 0;
+            padding: 0 10px;
+            text-align: center;
+        }
+
+        .service-item:hover .service-description {
+            max-height: 200px;
+            margin-top: 15px;
+            opacity: 1;
+        }
+
+        .service-arrow {
+            margin-top: 15px;
+            color: #0C2D88;
+            font-size: 24px;
+            transition: all 0.4s ease;
+            opacity: 0.5;
+            transform: translateY(20px);
+        }
+
+        .service-item:hover .service-arrow {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        #selection-message {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(64, 224, 208, 0.3);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-family: 'Arial Rounded MT Bold', sans-serif;
+            animation: fadeInMessage 0.5s ease forwards;
+            z-index: 1000;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeInMessage {
+            from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        .page-title-container {
+            position: relative;
+            margin-bottom: 40px;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .page-title {
+            color: white;
+            font-size: 36px;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title:before, .page-title:after {
+            content: '';
+            position: absolute;
+            height: 3px;
+            width: 0;
+            bottom: -8px;
+            background: #40E0D0;
+            transition: width 0.8s ease;
+        }
+
+        .page-title:before {
+            left: 50%;
+        }
+
+        .page-title:after {
+            right: 50%;
+        }
+
+        .root-container:hover .page-title:before,
+        .root-container:hover .page-title:after {
+            width: 50%;
+        }
+
+        .title-subtitle {
+            color: rgba(255,255,255,0.8);
+            margin-top: 10px;
+            font-size: 16px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.8;
+            animation: bounce 2s infinite;
+            z-index: 5;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            background: rgba(12, 45, 136, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        .scroll-arrow {
+            font-size: 24px;
+            margin-top: 5px;
+        }
+
+        .app-logo {
+            max-height: 60px;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            z-index: 1000;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+            transition: all 0.3s ease;
+        }
+
+        .app-logo:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 5px 8px rgba(0,0,0,0.4));
+        }
+
+        .hint-icon-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .hint-icon {
+            width: 50px;
+            height: 50px;
+            background: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        .hint-icon:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .hint-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: #0C2D88;
+            transition: all 0.3s ease;
+        }
+
+        .hint-icon:hover svg {
+            transform: scale(1.2);
+        }
+
+        .hint-tooltip {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 320px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            transform: translateY(20px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            z-index: 1001;
+        }
+
+        .hint-icon:hover + .hint-tooltip {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hint-tooltip h4 {
+            color: #0C2D88;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+            border-bottom: 2px solid #40E0D0;
+            padding-bottom: 8px;
+        }
+
+        .hint-steps {
+            padding-left: 25px;
+            margin: 0;
+        }
+
+        .hint-steps li {
+            margin-bottom: 10px;
+            color: #506677;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .hint-steps li:before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 7px;
+            width: 10px;
+            height: 10px;
+            background: #40E0D0;
+            border-radius: 50%;
+        }
+
+        .hint-steps li:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .services-list-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header-container {
+                width: calc(100% - 40px);
+                justify-content: center;
+                left: 20px;
+            }
+
+            .service-item {
+                height: auto;
+                min-height: 180px;
+            }
+
+            .service-item:hover {
+                height: auto;
+                min-height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="root-container">
+    <!-- Background animation -->
+    <div class="bg-animation" id="bg-animation"></div>
+
+    <!-- Selection message -->
+    <div id="selection-message">
+        Selected service: <span id="selected-service-name"></span>
+    </div>
+
+    <!-- App Logo -->
+    <img src="{{ asset('images/Logo MAKOG.png') }}" class="app-logo" alt="MAKOG Logo">
+
+    <!-- Header -->
+    <div class="header-container">
+        <button class="header-button" onclick="window.location.href='{{ path('app_home') }}'">Home</button>
+        <button class="header-button" style="background: rgba(30, 144, 255, 0.8);" 
+                onclick="window.location.href='{{ path('app_services') }}'">
+            ← Back
+        </button>
+        <button id="professionals-button" class="header-button" 
+                style="background: rgba(34, 136, 139, 0.8);" 
+                disabled>
+            professionals
+        </button>
+    </div>
+
+    <!-- Hint icon and tooltip -->
+    <div class="hint-icon-container">
+        <div class="hint-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                <path d="M11 17h2v-6h-2v6zm0-8h2V7h-2v2z"/>
+            </svg>
+        </div>
+        <div class="hint-tooltip">
+            <h4>How to Use This Page</h4>
+            <ol class="hint-steps">
+                <li>Browse through the available psychology services by scrolling down</li>
+                <li>Click on a service card to select it (the card will highlight)</li>
+                <li>Once selected, the "Professionals" button will become active</li>
+                <li>Click on "Professionals" to see available healthcare providers for your selected service</li>
+                <li>You can also use the "Home" button to return to the main page or "Back" to return to the previous page</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Page Title -->
+    <div class="page-title-container">
+        <h1 class="page-title">Psychology Services</h1>
+        <p class="title-subtitle">Professional support for your mental well-being</p>
+    </div>
+
+    <!-- Services List -->
+    <div class="services-list-container">
+        <!-- Psychological Consultation -->
+        <div class="service-item" style="--index: 1;" data-service-id="consultation">
+            <div class="service-icon-wrapper">
+                <img src="{{ asset('images/icons/image 38.png') }}" 
+                     class="service-icon" 
+                     alt="Psychological Consultation">
+            </div>
+            <div class="service-content">
+                <h3 class="service-title">Psychological Consultation</h3>
+                <p class="service-description">
+                    Professional guidance and support for managing emotional challenges, personal growth, and mental health concerns. Our expert psychologists provide a safe space for exploring your thoughts and feelings.
+                </p>
+            </div>
+            <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Work Psychology -->
+        <div class="service-item" style="--index: 2;" data-service-id="work-stress">
+            <div class="service-icon-wrapper">
+                <img src="{{ asset('images/icons/image 39.png') }}" 
+                     class="service-icon" 
+                     alt="Work Psychology">
+            </div>
+            <div class="service-content">
+                <h3 class="service-title">Work Psychology</h3>
+                <p class="service-description">
+                    Specialized support for workplace stress, burnout prevention, and career development. Learn effective coping strategies and maintain work-life balance through personalized counseling sessions.
+                </p>
+            </div>
+            <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Psychotherapy -->
+        <div class="service-item" style="--index: 3;" data-service-id="psychotherapy">
+            <div class="service-icon-wrapper">
+                <img src="{{ asset('images/icons/image 35.png') }}" 
+                     class="service-icon" 
+                     alt="Psychotherapy">
+            </div>
+            <div class="service-content">
+                <h3 class="service-title">Psychotherapy</h3>
+                <p class="service-description">
+                    Evidence-based therapeutic approaches to address depression, anxiety, trauma, and other psychological conditions. Our therapists are trained in various modalities to provide personalized treatment plans.
+                </p>
+            </div>
+            <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- School Psychology -->
+        <div class="service-item" style="--index: 4;" data-service-id="school">
+            <div class="service-icon-wrapper">
+                <img src="{{ asset('images/icons/image 36.png') }}" 
+                     class="service-icon" 
+                     alt="School Psychology">
+            </div>
+            <div class="service-content">
+                <h3 class="service-title">School Psychology</h3>
+                <p class="service-description">
+                    Specialized support for students, parents and educators addressing learning challenges, behavioral issues, and educational development. We help create optimal conditions for academic success and social growth.
+                </p>
+            </div>
+            <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Emergency Psychology -->
+        <div class="service-item" style="--index: 5;" data-service-id="emergency">
+            <div class="service-icon-wrapper">
+                <img src="{{ asset('images/icons/image 53.png') }}" 
+                     class="service-icon" 
+                     alt="Emergency Psychology">
+            </div>
+            <div class="service-content">
+                <h3 class="service-title">Emergency Psychology</h3>
+                <p class="service-description">
+                    Immediate psychological first aid and crisis intervention for trauma, loss, and acute psychological distress. Our emergency team provides 24/7 support to help stabilize and navigate critical situations.
+                </p>
+            </div>
+            <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Neuropsychological Assessments -->
+        <div class="service-item" style="--index: 6;" data-service-id="assessments">
+            <div class="service-icon-wrapper">
+                <img src="{{ asset('images/icons/image 52.png') }}" 
+                     class="service-icon" 
+                     alt="Neuropsychological Assessments">
+            </div>
+            <div class="service-content">
+                <h3 class="service-title">Neuropsychological Assessments</h3>
+                <p class="service-description">
+                    Comprehensive evaluation of cognitive functions, memory, attention, and other brain-related abilities. Our detailed assessments help diagnose conditions and develop targeted intervention strategies.
+                </p>
+            </div>
+            <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Couple and Family Counseling -->
+        <div class="service-item" style="--index: 7;" data-service-id="counseling">
+            <div class="service-icon-wrapper">
+                <img src="{{ asset('images/icons/image 54.png') }}" 
+                     class="service-icon" 
+                     alt="Couple and Family Counseling">
+            </div>
+            <div class="service-content">
+                <h3 class="service-title">Couple & Family Counseling</h3>
+                <p class="service-description">
+                    Therapeutic support for improving communication, resolving conflicts, and strengthening relationships. Our counselors help families and couples navigate challenges and build healthier connections.
+                </p>
+            </div>
+            <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Child Psychology -->
+        <div class="service-item" style="--index: 8;" data-service-id="child">
+            <div class="service-icon-wrapper">
+                <img src="{{ asset('images/icons/189851059-children-psychology-icon.jpg') }}" 
+                     class="service-icon" 
+                     alt="Child Psychology">
+            </div>
+            <div class="service-content">
+                <h3 class="service-title">Child Psychology</h3>
+                <p class="service-description">
+                    Specialized care for children's emotional and behavioral development, addressing anxiety, developmental concerns, and adjustment issues. Our child-friendly approach creates a safe space for young clients.
+                </p>
+            </div>
+            <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Addiction Counseling -->
+        <div class="service-item" style="--index: 9;" data-service-id="addiction">
+            <div class="service-icon-wrapper">
+                <img src="{{ asset('images/icons/image 55.png') }}" 
+                     class="service-icon" 
+                     alt="Addiction Counseling">
+            </div>
+            <div class="service-content">
+                <h3 class="service-title">Addiction Counseling</h3>
+                <p class="service-description">
+                    Supportive treatment for substance use disorders and behavioral addictions. Our specialized counselors provide recovery strategies, relapse prevention, and ongoing support for sustainable change.
+                </p>
+            </div>
+            <div class="service-arrow">→</div>
+        </div>
+    </div>
+    
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+        <span>Scroll to explore</span>
+        <span class="scroll-arrow">↓</span>
+    </div>
+
+<!-- Remplacez la partie <script> existante par ceci -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Create animated background bubbles
+    const bgAnimation = document.getElementById('bg-animation');
+    for (let i = 0; i < 30; i++) {
+        const bubble = document.createElement('div');
+        bubble.classList.add('floating-bubble');
+        
+        const size = Math.random() * 120 + 30;
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        
+        bubble.style.left = `${Math.random() * 100}%`;
+        bubble.style.bottom = `-${size}px`;
+        
+        const duration = Math.random() * 25 + 15;
+        bubble.style.animationDuration = `${duration}s`;
+        
+        bubble.style.animationDelay = `${Math.random() * 20}s`;
+        
+        bgAnimation.appendChild(bubble);
+    }
+
+    const serviceItems = document.querySelectorAll('.service-item');
+    const selectionMessage = document.getElementById('selection-message');
+    const selectedServiceNameSpan = document.getElementById('selected-service-name');
+    const professionalsButton = document.getElementById('professionals-button');
+    let selectedItem = null;
+
+    // Add mouse move effect for 3D card tilt
+    serviceItems.forEach(item => {
+        item.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const angleX = (y - centerY) / 30;
+            const angleY = (centerX - x) / 30;
+            
+            this.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) translateY(-10px) scale(1.03)`;
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            if (this !== selectedItem) {
+                this.style.transform = '';
+            }
+        });
+        
+        item.addEventListener('click', function(e) {
+            // Reset previous selection
+            if (selectedItem) {
+                selectedItem.style.background = 'rgba(255,255,255,0.95)';
+                selectedItem.style.transform = '';
+            }
+
+            // Apply new style to this item
+            this.style.background = 'linear-gradient(135deg, #E1F5FE, #4169E1)';
+            selectedItem = this;
+
+            // Show message with animation
+            const serviceName = this.querySelector('.service-title').textContent;
+            selectionMessage.style.display = 'block';
+            selectedServiceNameSpan.textContent = serviceName;
+            
+            // Enable the professionals button
+            professionalsButton.removeAttribute('disabled');
+            professionalsButton.style.pointerEvents = 'auto';
+            professionalsButton.style.opacity = '1';
+
+            // Get the service ID
+            const serviceId = this.getAttribute('data-service-id');
+
+            // Rediriger via la route Symfony select_psycho_service
+            professionalsButton.onclick = function() {
+                window.location.href = '{{ path('select_psycho_service', {'serviceId': 'SERVICE_ID'}) }}'.replace('SERVICE_ID', serviceId);
+            };
+
+            // Add pulse animation
+            selectionMessage.style.animation = 'fadeInMessage 0.5s ease forwards';
+        });
+    });
+
+    // Hide scroll indicator when user scrolls
+    window.addEventListener('scroll', function() {
+        const scrollIndicator = document.querySelector('.scroll-indicator');
+        if (window.scrollY > 10) {
+            scrollIndicator.style.opacity = '0';
+            setTimeout(() => {
+                scrollIndicator.style.display = 'none';
+            }, 500);
+        }
+    });
+
+    // Initial animation for page title
+    setTimeout(() => {
+        document.querySelector('.page-title').classList.add('animated');
+    }, 500);
+});
+</script>
+</div>
+</body>
+</html>

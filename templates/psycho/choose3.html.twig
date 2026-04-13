@@ -1,0 +1,638 @@
+{# templates/psycho/choose3.html.twig #}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Psychologists - {{ selectedService }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #40E0D0, #0C2D88);
+            min-height: 100vh;
+            color: #0C2D88;
+        }
+
+        .root-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 100px 0 40px;
+            position: relative;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+            backdrop-filter: blur(3px);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-20vh) translateX(100px); opacity: 0; }
+        }
+
+        .header-container {
+            position: fixed;
+            top: 20px; left: 20px;
+            display: flex; gap: 15px;
+            z-index: 1000;
+            background: rgba(12, 45, 136, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-button {
+            background: rgba(12, 45, 136, 0.8);
+            color: white;
+            border-radius: 20px;
+            padding: 12px 25px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-button:before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .header-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            background: rgba(25, 63, 160, 0.9);
+        }
+
+        .header-button:hover:before {
+            left: 0; opacity: 1;
+        }
+
+        .contact-dropdown-container { position: relative; }
+        .contact-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            width: 300px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1001;
+        }
+
+        .contact-dropdown:before {
+            content: '';
+            position: absolute;
+            top: -8px; left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 15px; height: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 3px;
+        }
+
+        .contact-dropdown-container:hover .contact-dropdown {
+            opacity: 1; visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .contact-dropdown-title {
+            color: #0C2D88; font-size: 18px; font-weight: bold;
+            margin-bottom: 15px; text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(64, 224, 208, 0.3);
+        }
+
+        .contact-item {
+            display: flex; align-items: center;
+            margin-bottom: 12px; padding: 8px 12px;
+            border-radius: 10px; transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(64, 224, 208, 0.1);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 24px; height: 24px;
+            background-color: rgba(12, 45, 136, 0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-right: 12px; color: #0C2D88; font-size: 14px;
+        }
+
+        .contact-info { flex: 1; }
+        .contact-label { font-size: 14px; color: #607D8B; margin-bottom: 2px; }
+        .contact-value { font-size: 14px; color: #0C2D88; font-weight: bold; }
+
+        .app-info { margin-top: 15px; padding-top: 12px; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+        .app-info-title { font-size: 14px; color: #607D8B; margin-bottom: 5px; text-align: center; }
+        .app-description { font-size: 12px; color: #0C2D88; text-align: center; line-height: 1.4; }
+
+        .page-title-container { position: relative; margin-bottom: 40px; z-index: 2; text-align: center; }
+        .page-title {
+            color: white; font-size: 36px;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            font-weight: 700;
+            position: relative; display: inline-block;
+        }
+
+        .page-title:before, .page-title:after {
+            content: ''; position: absolute; height: 3px; width: 0;
+            bottom: -8px; background: #40E0D0; transition: width 0.8s ease;
+        }
+
+        .page-title:before { left: 50%; }
+        .page-title:after { right: 50%; }
+        .root-container:hover .page-title:before,
+        .root-container:hover .page-title:after { width: 50%; }
+
+        .title-subtitle { color: rgba(255,255,255,0.8); margin-top: 10px; font-size: 16px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+
+        .service-indicator {
+            background: rgba(64, 224, 208, 0.3);
+            backdrop-filter: blur(8px);
+            color: white; padding: 10px 25px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            display: inline-flex; align-items: center; gap: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            z-index: 2;
+            animation: pulseBadge 3s infinite;
+        }
+
+        @keyframes pulseBadge {
+            0% { box-shadow: 0 0 0 0 rgba(64, 224, 208, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(64, 224, 208, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(64, 224, 208, 0); }
+        }
+
+        .service-indicator-icon { width: 25px; height: 25px; object-fit: contain; filter: brightness(0) invert(1); }
+
+        .professionals-container {
+            width: 90%; max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px; z-index: 2; padding: 20px;
+            perspective: 1000px;
+        }
+
+        .professional-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            animation: fadeIn 0.6s ease forwards;
+            animation-delay: calc(var(--index) * 0.15s);
+            opacity: 0;
+            position: relative;
+            height: 450px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) rotateX(10deg); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); }
+        }
+
+        .professional-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        .card-banner {
+            height: 120px;
+            background: linear-gradient(135deg, #40E0D0, #0C2D88);
+            position: relative;
+        }
+
+        .professional-photo {
+            width: 100px; height: 100px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -50px; left: 30px;
+            border: 5px solid white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .professional-card:hover .professional-photo {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        }
+
+        .card-content { padding: 60px 25px 25px; }
+        .professional-name { color: #0C2D88; font-size: 22px; font-weight: bold; margin-bottom: 5px; }
+        .professional-speciality { color: #40E0D0; font-size: 16px; margin-bottom: 15px; }
+        .price-info { font-size: 18px; font-weight: bold; color: #0C2D88; }
+        .price-unit { font-size: 14px; color: #607D8B; }
+
+        .card-footer {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 20px;
+        }
+
+        .choose-button {
+            width: 100%;
+            background: linear-gradient(135deg, #40E0D0, #0C2D88);
+            color: white; border: none; border-radius: 25px;
+            padding: 12px; font-size: 16px; font-weight: bold;
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(12, 45, 136, 0.3);
+            opacity: 0.5; pointer-events: none;
+        }
+
+        .choose-button.enabled {
+            opacity: 1; pointer-events: auto;
+        }
+
+        .choose-button.enabled:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(12, 45, 136, 0.5);
+        }
+
+        .filters-container {
+            width: 90%; max-width: 1200px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-radius: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: Definition: 0 8px 30px rgba(0, 0, 0, 0.1);
+            z-index: 3;
+        }
+
+        .filter-options { display: flex; gap: 15px; }
+        .filter-button {
+            background: rgba(255, 255, 255, 0.3);
+            color: #0C2D88; border: none; border-radius: 20px;
+            padding: 8px 15px; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-button.active {
+            background: #40E0D0; color: white;
+            box-shadow: 0 5px 15px rgba(64, 224, 208, 0.4);
+        }
+
+        .filter-button:hover {
+            background: rgba(64, 224, 208, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .search-box { position: relative; }
+        .search-input {
+            background: rgba(255, 255, 255, 0.3);
+            border: none; border-radius: 25px;
+            padding: 10px 20px 10px 40px;
+            width: 250px; color: #0C2D88;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none; background: white;
+            width: 300px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-icon {
+            position: absolute; left: 15px; top: 50%;
+            transform: translateY(-50%); color: #0C2D88; opacity: 0.6;
+        }
+
+        .no-professionals {
+            text-align: center; padding: 50px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(8px);
+            border-radius: 15px; color: #0C2D88;
+            font-size: 18px; margin: 40px 0;
+            width: 80%; max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-indicator {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%);
+            background: rgba(12, 45, 136, 0.2);
+            backdrop-filter: blur(5px);
+            color: white; padding: 10px 20px;
+            border-radius: 30px;
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px) translateX(-50%); }
+            to { opacity: 1; transform: translateY(0) translateX(-50%); }
+        }
+
+        .app-logo {
+            max-height: 60px;
+            position: absolute;
+            top: 15px; right: 25px;
+            z-index: 1000;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+            transition: all 0.3s ease;
+        }
+
+        .app-logo:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 5px 8px rgba(0,0,0,0.4));
+        }
+
+        .professional-card.selected {
+            border: 3px solid #40E0D0;
+            box-shadow: 0 15px 40px rgba(64, 224, 208, 0.4);
+            transform: scale(1.05);
+        }
+
+        .selection-indicator {
+            position: absolute; top: 15px; right: 15px;
+            width: 30px; height: 30px;
+            background: #40E0D0; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: bold; font-size: 18px;
+            opacity: 0; transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .professional-card.selected .selection-indicator {
+            opacity: 1; transform: scale(1);
+        }
+
+        @media (max-width: 768px) {
+            .professionals-container { grid-template-columns: 1fr; }
+            .header-container { width: calc(100% - 40px); justify-content: center; left: 20px; }
+            .filters-container { flex-direction: column; gap: 15px; }
+            .search-box, .search-input, .search-input:focus { width: 100%; }
+            .contact-dropdown { left: auto; right: 0; transform: translateX(0) translateY(10px); width: 260px; }
+            .contact-dropdown:before { left: auto; right: 20px; }
+            .contact-dropdown-container:hover .contact-dropdown { transform: translateX(0) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<div class="root-container">
+    <div class="bg-animation" id="bg-animation"></div>
+    <img src="{{ asset('images/Logo MAKOG.png') }}" class="app-logo" alt="MAKOG Logo">
+
+    <!-- HEADER -->
+    <div class="header-container">
+        <button class="header-button" onclick="window.location.href='{{ path('app_home') }}'">Home</button>
+        <button class="header-button" style="background: rgba(30, 144, 255, 0.8);"
+                onclick="window.location.href='{{ path('app_psycho') }}'">
+            Back to Services
+        </button>
+        <div class="contact-dropdown-container">
+            <button class="header-button" style="background: rgba(34, 136, 139, 0.8);">Contact</button>
+            <div class="contact-dropdown">
+                <h3 class="contact-dropdown-title">Contact & Information</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">Facebook</div>
+                    <div class="contact-info">
+                        <div class="contact-label">Facebook</div>
+                        <div class="contact-value">@PsychoMakog</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">Instagram</div>
+                    <div class="contact-info">
+                        <div class="contact-label">Instagram</div>
+                        <div class="contact-value">@makog_psycho</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">Email</div>
+                    <div class="contact-info">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">contact@makog.com</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">Phone</div>
+                    <div class="contact-info">
+                        <div class="contact-label">Phone</div>
+                        <div class="contact-value">+1 (555) 123-4567</div>
+                    </div>
+                </div>
+                <div class="app-info">
+                    <div class="app-info-title">About MAKOG</div>
+                    <div class="app-description">
+                        Mental health platform connecting patients with certified psychologists since 2023.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <div class="page-title-container">
+        <h1 class="page-title">Psychologists</h1>
+        <p class="title-subtitle">Choose a specialist that fits your needs</p>
+    </div>
+
+    <!-- SELECTED SERVICE -->
+    {% if selectedService %}
+    <div class="service-indicator">
+        <img src="{{ asset('images/icons/image 38.png') }}" class="service-indicator-icon" alt="Service">
+        <span>Selected Service: <strong>{{ selectedService }}</strong></span>
+    </div>
+    {% endif %}
+
+    <!-- FILTERS -->
+    <div class="filters-container">
+        <div class="filter-options">
+            <button class="filter-button active">All</button>
+            <button class="filter-button">Top Rated</button>
+            <button class="filter-button">Most Experienced</button>
+        </div>
+        <div class="search-box">
+            <span class="search-icon">Search</span>
+            <input type="text" class="search-input" placeholder="Search psychologists...">
+        </div>
+    </div>
+
+    <!-- PROFESSIONALS LIST -->
+    <div class="professionals-container">
+        {% if professionals|length > 0 %}
+            {% for professional in professionals %}
+                <div class="professional-card"
+                     style="--index: {{ loop.index }};"
+                     data-professional-id="{{ professional.id }}"
+                     data-professional-name="{{ professional.name }}"
+                     data-service-id="{{ selectedServiceId }}"
+                     data-service-name="{{ selectedService }}">
+                    <div class="card-banner"></div>
+                    <div class="professional-photo"
+                 style="width: 140px; height: 140px; bottom: -70px; left: 50%; transform: translateX(-50%);
+                        background-image: url('{{ professional.photoFilename ? asset('uploads/profiles/' ~ professional.photoFilename) : asset('images/default_psycho.jpg') }}');
+                        background-size: cover; background-position: center;">
+            </div>
+                    <div class="card-content" style="padding: 90px 25px 25px; text-align: center;">
+                        <h3 class="professional-name">{{ professional.name }}</h3>
+                        <div class="professional-speciality">Psychologist</div>
+                        <div style="margin: 18px 0; font-size: 14.5px; line-height: 1.8; color: #0C2D88;">
+                    <div><strong>Expérience :</strong> {{ professional.experience }}</div>
+                    <div><strong>Adresse :</strong> {{ professional.address }}</div>
+                    <div><strong>Téléphone :</strong> {{ professional.telephone }}</div>
+                    <div><strong>Email :</strong> {{ professional.email }}</div>
+                    <div style="color: #40E0D0; font-weight: bold; margin-top: 10px;">
+                        4.9 (127 avis)
+                    </div>
+                </div>
+                        <div class="price-info" style="font-size: 22px; margin: 15px 0;">
+                            ${{ professional.inPersonPrice|default(75) }}
+                            <span class="price-unit">/hour</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="choose-button anabled"
+                                onclick="selectProfessional({{ professional.id }}, '{{ professional.name|escape('js') }}', '{{ selectedServiceId }}', '{{ selectedService|escape('js') }}')">
+                            Book Now
+                        </button>
+                    </div>
+                    <div class="selection-indicator">Check</div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-professionals">
+                <h3>No psychologists found</h3>
+                <p>No professionals are available for this service at the moment.</p>
+                <a href="{{ path('app_psycho') }}" style="color: #40E0D0; text-decoration: underline;">Back to Services</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Floating bubbles
+    const bg = document.getElementById('bg-animation');
+    for (let i = 0; i < 30; i++) {
+        const b = document.createElement('div');
+        b.className = 'floating-bubble';
+        const s = Math.random() * 120 + 30;
+        b.style.width = b.style.height = s + 'px';
+        b.style.left = Math.random() * 100 + '%';
+        b.style.animationDuration = (Math.random() * 25 + 15) + 's';
+        b.style.animationDelay = Math.random() * 20 + 's';
+        bg.appendChild(b);
+    }
+
+    let selected = null;
+
+    // Card click
+    document.querySelectorAll('.professional-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (!e.target.classList.contains('choose-button')) {
+                selectProfessional(
+                    this.dataset.professionalId,
+                    this.dataset.professionalName,
+                    this.dataset.serviceId,
+                    this.dataset.serviceName
+                );
+            }
+        });
+    });
+
+    // Selection function
+    window.selectProfessional = function(id, name, sid, sname) {
+        document.querySelectorAll('.professional-card').forEach(c => {
+            c.classList.remove('selected');
+            c.querySelector('.choose-button')?.classList.remove('enabled');
+        });
+
+        const card = document.querySelector(`[data-professional-id="${id}"]`);
+        card.classList.add('selected');
+        card.querySelector('.choose-button').classList.add('enabled');
+
+        selected = { id, name, sid, sname };
+
+        // Feedback
+        const ind = document.createElement('div');
+        ind.className = 'action-indicator';
+        ind.innerHTML = `<span>Selected: <strong>${name}</strong></span>`;
+        document.body.appendChild(ind);
+        setTimeout(() => { ind.style.opacity = '0'; setTimeout(() => ind.remove(), 500); }, 3000);
+
+        // Redirect to reservation
+        setTimeout(() => {
+            window.location.href = `/reservation?serviceName=${encodeURIComponent(sname)}&professionalName=${encodeURIComponent(name)}&serviceId=${encodeURIComponent(sid)}&professionalId=${encodeURIComponent(id)}`;
+        }, 500);
+    };
+
+    // 3D hover effect
+    document.querySelectorAll('.professional-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            const x = e.clientX - r.left;
+            const y = e.clientY - r.top;
+            const cx = r.width / 2, cy = r.height / 2;
+            const ax = (y - cy) / 40, ay = (cx - x) / 40;
+            card.style.transform = `perspective(1000px) rotateX(${ax}deg) rotateY(${ay}deg) translateY(-10px)`;
+        });
+        card.addEventListener('mouseleave', () => card.style.transform = '');
+    });
+
+    // Filters
+    document.querySelectorAll('.filter-button').forEach(b => {
+        b.addEventListener('click', () => {
+            document.querySelectorAll('.filter-button').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+        });
+    });
+
+    // Search
+    document.querySelector('.search-input').addEventListener('input', e => {
+        const t = e.target.value.toLowerCase();
+        document.querySelectorAll('.professional-card').forEach(c => {
+            c.style.display = c.querySelector('.professional-name').textContent.toLowerCase().includes(t) ? 'block' : 'none';
+        });
+    });
+});
+</script>
+</body>
+</html>

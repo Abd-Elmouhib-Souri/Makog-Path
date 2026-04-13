@@ -1,0 +1,22 @@
+{# templates/emails/reservation_confirmation.html.twig #}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirmation de réservation</title>
+</head>
+<body>
+    <h1>Confirmation de votre réservation</h1>
+    <p>Bonjour {{ reservation.name }} {{ reservation.familyName }},</p>
+    <p>Votre réservation a été confirmée avec succès. Voici les détails :</p>
+    <ul>
+        <li><strong>Nom :</strong> {{ reservation.name }}</li>
+        <li><strong>Prénom :</strong> {{ reservation.familyName }}</li>
+        <li><strong>Email :</strong> {{ reservation.email }}</li>
+        <li><strong>Téléphone :</strong> {{ reservation.phone }}</li>
+        <li><strong>CIN :</strong> {{ reservation.cin }}</li>
+        <li><strong>Service :</strong> {{ reservation.serviceName }}</li>
+        <li><strong>Professionnel :</strong> {{ reservation.professionalName }}</li>
+    </ul>
+    <p>Merci de votre confiance !</p>
+</body>
+</html>
